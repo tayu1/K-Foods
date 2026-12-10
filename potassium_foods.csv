@@ -1,0 +1,100 @@
+Food Item,Category,Potassium (mg),Calories (kcal),Fat (g),Total Carbs (g),Protein (g),Total Fiber (g),Soluble Fiber (g),Insoluble Fiber (g),Oxalate,Source Notes
+Watercress (raw),Greens,330,11,0.1,1.3,2.3,0.5,0.2,0.3,Low/Mod,USDA SR/FDC
+Coconut Water (packaged 100%),Beverages,190,19,0.0,4.7,0.0,0.0,0.0,0.0,Low/Mod,Store-bought average (Vita Coco/Zico/Goya ~170-205mg K; 0g fiber)
+Pumpkin (raw),Vegetables,340,26,0.1,6.5,1.0,0.5,0.2,0.3,Low/Mod,USDA SR/FDC
+"Common Mushrooms (White/Crimini/Portobello, raw)",Mushrooms,377,22,0.3,3.8,2.6,1.2,0.2,1.0,Low/Mod,USDA SR/FDC avg (White Button + Crimini + Portobello; Agaricus bisporus)
+Beet Greens (raw),Greens,762,22,0.1,4.3,2.2,3.7,1.1,2.6,High,USDA SR/FDC; Very high oxalate (~450-600+ mg/100g)
+Spinach (raw),Greens,558,23,0.4,3.6,2.9,2.2,0.6,1.6,High,USDA Foundation/SR; Very high oxalate (~650-970 mg/100g)
+Bok Choy / Pak Choi (raw),Greens,252,13,0.2,2.2,1.5,1.0,0.4,0.6,Low/Mod,USDA SR/FDC
+Swiss Chard (raw),Greens,379,19,0.2,3.7,1.8,1.6,0.5,1.1,High,USDA SR/FDC; Very high oxalate (~450-500 mg/100g)
+"Zucchini (raw, skin on)",Vegetables,261,17,0.3,3.1,1.2,1.0,0.3,0.7,Low/Mod,USDA SR/FDC
+Coriander / Cilantro (raw),Greens,521,23,0.5,3.7,2.1,2.8,0.8,2.0,Low/Mod,USDA SR/FDC
+Arugula (raw),Greens,369,25,0.7,3.7,2.6,1.6,0.4,1.2,Low/Mod,USDA SR/FDC
+Celery (raw),Vegetables,260,14,0.2,3.0,0.7,1.6,0.6,1.0,Low/Mod,USDA SR/FDC; High oxalate (Harvard: ~38 mg/100g)
+Tomato Paste (canned),Concentrated,972,92,0.5,19.5,4.3,4.4,0.7,3.7,Low/Mod,Store-bought/USDA Foundation avg; High oxalate (~130-160 mg/100g)
+"Cucumber (raw, skin on)",Vegetables,147,15,0.1,3.6,0.7,0.5,0.2,0.3,Low/Mod,USDA SR/FDC
+Parsley (raw),Greens,554,36,0.8,6.3,3.0,3.3,1.0,2.3,High,USDA SR/FDC; Very high oxalate (~120-170 mg/100g)
+Acorn Squash (raw),Vegetables,347,40,0.1,10.4,0.8,1.5,0.7,0.8,Low/Mod,USDA SR/FDC
+Tomato (raw),Vegetables,237,18,0.2,3.9,0.9,1.2,0.1,1.1,Low/Mod,USDA Foundation/SR
+Radish (raw),Roots & Tubers,233,16,0.1,3.4,0.7,1.6,0.5,1.1,Low/Mod,USDA SR/FDC
+Cauliflower (raw),Vegetables,299,25,0.3,5.0,1.9,2.0,0.8,1.2,Low/Mod,USDA SR/FDC
+Cantaloupe (raw),Fruits,267,34,0.2,8.2,0.8,0.9,0.3,0.6,Low/Mod,USDA Foundation/SR
+Fennel Bulb (raw),Vegetables,414,31,0.2,7.3,1.2,3.1,1.1,2.0,Low/Mod,USDA SR/FDC
+Romaine Lettuce (raw),Greens,247,17,0.3,3.3,1.2,2.1,0.6,1.5,Low/Mod,USDA SR/FDC
+Butternut Squash (raw),Vegetables,352,45,0.1,11.7,1.0,2.0,0.9,1.1,Low/Mod,USDA SR/FDC
+Honeydew Melon (raw),Fruits,228,36,0.1,9.1,0.5,0.8,0.2,0.6,Low/Mod,USDA SR/FDC
+Broccoli (raw),Vegetables,316,34,0.4,6.6,2.8,2.6,1.2,1.4,Low/Mod,USDA Foundation/SR
+Kohlrabi (raw),Vegetables,350,27,0.1,6.2,1.7,3.6,1.4,2.2,Low/Mod,USDA SR/FDC
+"Potato (baked, with skin)",Roots & Tubers,531,93,0.1,21.2,2.5,2.2,0.9,1.3,Low/Mod,USDA Foundation/SR; High oxalate (~97 mg/100g w/ skin)
+Orange Juice (packaged 100%),Beverages,180,45,0.2,10.4,0.7,0.2,0.2,0.0,Low/Mod,Store-bought average (Tropicana/Simply ~425-450mg per 240-250ml)
+Brussels Sprouts (raw),Vegetables,389,43,0.3,9.0,3.4,3.8,1.9,1.9,Low/Mod,USDA SR/FDC
+Carrots (raw),Roots & Tubers,320,41,0.2,9.6,0.9,2.8,1.4,1.4,Low/Mod,USDA Foundation/SR
+Asparagus (raw),Vegetables,202,20,0.1,3.9,2.2,2.1,0.9,1.2,Low/Mod,USDA SR/FDC
+Shiitake Mushrooms (raw),Mushrooms,304,34,0.5,6.8,2.2,2.5,0.6,1.9,Low/Mod,USDA SR/FDC
+Red Cabbage (raw),Vegetables,243,31,0.2,7.4,1.4,2.1,0.8,1.3,Low/Mod,USDA SR/FDC
+"Potato (raw, with skin)",Roots & Tubers,421,77,0.1,17.5,2.0,2.2,0.9,1.3,Low/Mod,USDA Foundation/SR; High oxalate (skin-on)
+Beets (raw),Roots & Tubers,325,43,0.2,9.6,1.6,2.8,1.1,1.7,Low/Mod,USDA SR/FDC; High oxalate (~57-76 mg/100g)
+"Bell Pepper (Green, raw)",Vegetables,175,20,0.2,4.6,0.9,1.7,0.6,1.1,Low/Mod,USDA SR/FDC
+"Bell Pepper (Red, raw)",Vegetables,211,26,0.3,6.0,1.0,2.1,0.7,1.4,Low/Mod,USDA SR/FDC
+"Sweet Potato (baked, skin on)",Roots & Tubers,475,90,0.2,20.7,2.0,3.3,1.5,1.8,Low/Mod,USDA SR/FDC; High oxalate (~56-141 mg/100g)
+Dried Apricots,Dried Fruits,1162,241,0.5,62.6,3.4,7.3,3.3,4.0,Low/Mod,USDA SR/FDC (store-bought sulfured)
+Apricot (raw),Fruits,259,48,0.4,11.1,1.4,2.0,0.9,1.1,Low/Mod,USDA SR/FDC
+Kale (raw),Greens,348,35,0.9,4.4,2.9,4.1,1.0,3.1,Low/Mod,USDA Foundation/SR (Harvard 2024: low oxalate 0.7mg/cup)
+Turnip (raw),Roots & Tubers,191,28,0.1,6.4,0.9,1.8,0.6,1.2,Low/Mod,USDA SR/FDC
+Peach (raw),Fruits,190,39,0.3,9.5,0.9,1.5,0.7,0.8,Low/Mod,USDA SR/FDC
+Eggplant (raw),Vegetables,229,25,0.2,5.9,1.0,3.0,0.8,2.2,Low/Mod,USDA SR/FDC
+Watermelon (raw),Fruits,112,30,0.2,7.6,0.6,0.4,0.1,0.3,Low/Mod,USDA Foundation/SR
+Kiwi (raw),Fruits,312,61,0.5,14.7,1.1,3.0,1.2,1.8,Low/Mod,USDA SR/FDC; High oxalate (Harvard: 16 mg/fruit)
+Green Cabbage (raw),Vegetables,170,25,0.1,5.8,1.3,2.5,1.0,1.5,Low/Mod,USDA SR/FDC
+Banana (raw),Fruits,326,89,0.3,22.8,1.1,2.6,0.8,1.8,Low/Mod,USDA Foundation Foods retail Cavendish avg (326mg K)
+Artichoke (raw),Vegetables,370,47,0.2,10.5,3.3,5.4,1.4,4.0,Low/Mod,USDA SR/FDC (Harvard: 5 mg/bud)
+Guava (raw),Fruits,417,68,1.0,14.3,2.6,5.4,1.6,3.8,Low/Mod,USDA SR/FDC
+Papaya (raw),Fruits,182,43,0.3,10.8,0.5,1.7,0.7,1.0,Low/Mod,USDA SR/FDC
+"Sweet Potato (raw, skin on)",Roots & Tubers,337,86,0.1,20.1,1.6,3.0,1.4,1.6,Low/Mod,USDA Foundation/SR; High oxalate
+Parsnips (raw),Roots & Tubers,375,75,0.3,18.0,1.2,4.9,2.0,2.9,Low/Mod,USDA SR/FDC; High oxalate (~30-45 mg/100g)
+Strawberries (raw),Fruits,153,32,0.3,7.7,0.7,2.0,0.8,1.2,Low/Mod,USDA Foundation/SR
+Plum (raw),Fruits,157,46,0.3,11.4,0.7,1.4,0.7,0.7,Low/Mod,USDA SR/FDC
+Orange (raw),Fruits,181,47,0.1,11.8,0.9,2.4,1.3,1.1,Low/Mod,USDA SR/FDC
+"Cherries (sweet, raw)",Fruits,222,63,0.2,16.0,1.1,2.1,0.6,1.5,Low/Mod,USDA SR/FDC
+Prunes (dried),Dried Fruits,732,240,0.4,63.9,2.2,7.1,3.9,3.2,Low/Mod,USDA SR/FDC (Harvard: 11 mg per 5 prunes)
+Grapefruit (raw),Fruits,135,42,0.1,10.7,0.8,1.6,0.8,0.8,Low/Mod,USDA SR/FDC
+Raisins,Dried Fruits,749,299,0.5,79.2,3.1,3.7,1.1,2.6,Low/Mod,USDA SR/FDC (Harvard 2024: low 2.5 mg/oz)
+Figs (raw),Fruits,232,74,0.3,19.2,0.8,2.9,1.0,1.9,Low/Mod,USDA SR/FDC (Harvard 2024: 9.3 mg/fresh fig)
+Dates (Medjool),Dried Fruits,696,277,0.2,75.0,1.8,6.7,2.7,4.0,Low/Mod,USDA SR/FDC; High oxalate (Harvard: ~24 mg/date)
+Avocado (raw),Fruits,485,160,14.7,8.5,2.0,6.7,2.0,4.7,Low/Mod,USDA Foundation/SR
+Pomegranate (raw),Fruits,236,83,1.2,18.7,1.7,4.0,0.6,3.4,Low/Mod,USDA SR/FDC
+"Apple (raw, skin on)",Fruits,107,52,0.2,13.8,0.3,2.4,0.9,1.5,Low/Mod,USDA SR/FDC
+Pear (raw),Fruits,116,57,0.1,15.2,0.4,3.1,0.8,2.3,Low/Mod,USDA SR/FDC
+Blackberries (raw),Fruits,162,43,0.5,9.6,1.4,5.3,1.3,4.0,Low/Mod,USDA SR/FDC; High oxalate (~30-50 mg/100g)
+Blueberries (raw),Fruits,77,57,0.3,14.5,0.7,2.4,0.7,1.7,Low/Mod,USDA Foundation/SR
+White Beans (cooked),Legumes,561,139,0.4,25.1,9.7,6.3,2.2,4.1,Low/Mod,USDA FDC (cooked unsalted; High oxalate like navy/cannellini)
+Lima Beans (cooked),Legumes,508,115,0.4,20.9,7.8,7.0,1.8,5.2,Low/Mod,USDA FDC (cooked unsalted)
+Pinto Beans (cooked),Legumes,436,143,0.7,26.2,9.0,9.0,2.1,6.9,Low/Mod,USDA FDC (cooked unsalted; Harvard: ~15mg/0.5 cup)
+Red Kidney Beans (cooked),Legumes,405,127,0.5,22.8,8.7,6.4,2.1,4.3,Low/Mod,USDA FDC (cooked unsalted; Harvard: ~10-15mg/0.5 cup)
+Black Beans (cooked),Legumes,355,132,0.5,23.7,8.9,8.7,3.4,5.3,Low/Mod,USDA FDC (cooked unsalted; Harvard: moderate-high ~15-40mg/0.5 cup)
+Lentils (cooked),Legumes,369,116,0.4,20.1,9.0,7.9,0.9,7.0,Low/Mod,USDA FDC (cooked unsalted; Harvard: low-mod ~2-10mg/0.5 cup)
+Chickpeas (cooked),Legumes,291,164,2.6,27.4,8.9,7.6,2.3,5.3,Low/Mod,USDA FDC (cooked unsalted)
+"Edamame (shelled, cooked)",Legumes,436,121,5.2,8.9,11.0,5.2,2.9,2.3,Low/Mod,USDA FDC (cooked; Harvard: ~7mg/cup)
+Split Peas (cooked),Legumes,362,118,0.4,21.1,8.3,8.3,2.6,5.7,Low/Mod,USDA FDC (cooked unsalted; Harvard: ~10mg/0.5 cup)
+Green Peas (cooked),Legumes,271,84,0.2,15.6,5.4,5.5,1.6,3.9,Low/Mod,USDA FDC (boiled drained; Harvard: low ~5-10mg/0.5 cup)
+Yam (cooked),Roots & Tubers,670,116,0.1,27.0,1.5,3.9,1.2,2.7,Low/Mod,USDA FDC (boiled/baked; Harvard: High oxalate ~40mg/0.5 cup)
+Taro Root (cooked),Roots & Tubers,484,142,0.1,34.6,0.5,5.1,1.7,3.4,Low/Mod,USDA FDC (cooked unsalted; High oxalate)
+Plantain (boiled),Roots & Tubers,465,112,0.2,31.2,0.8,2.3,0.8,1.5,Low/Mod,USDA FDC (boiled; Low oxalate)
+"Potato (boiled, peeled)",Roots & Tubers,328,86,0.1,20.1,1.7,1.8,0.7,1.1,Low/Mod,USDA FDC (peeling + boiling removes most oxalates)
+Rutabaga (cooked),Roots & Tubers,210,30,0.2,6.8,0.9,2.0,0.8,1.2,Low/Mod,USDA FDC (boiled drained; Low oxalate)
+Celeriac (cooked),Roots & Tubers,268,27,0.2,5.9,1.0,1.2,0.5,0.7,Low/Mod,USDA FDC (boiled drained)
+Jerusalem Artichoke (cooked),Roots & Tubers,420,41,0.1,11.0,1.6,1.6,1.3,0.3,Low/Mod,USDA FDC (boiled; mostly soluble inulin fiber)
+Halibut (cooked),Fish & Seafood,449,111,1.6,0.0,22.5,0.0,0.0,0.0,Low/Mod,USDA FDC (dry heat; 0 fiber; 0 oxalate)
+Clams (cooked),Fish & Seafood,534,126,1.7,4.4,21.7,0.0,0.0,0.0,Low/Mod,USDA FDC (moist heat; 0 fiber; 0 oxalate)
+"Salmon (Atlantic, cooked)",Fish & Seafood,384,206,12.4,0.0,22.1,0.0,0.0,0.0,Low/Mod,USDA FDC (dry heat; 0 fiber; 0 oxalate)
+"Tuna (light, cooked)",Fish & Seafood,252,132,1.3,0.0,28.2,0.0,0.0,0.0,Low/Mod,USDA FDC (cooked; 0 fiber; 0 oxalate)
+"Cod (Atlantic, cooked)",Fish & Seafood,244,105,0.9,0.0,22.8,0.0,0.0,0.0,Low/Mod,USDA FDC (dry heat; 0 fiber; 0 oxalate)
+"Yogurt (plain, lowfat)",Dairy,234,63,1.6,7.0,5.3,0.0,0.0,0.0,Low/Mod,USDA FDC (regular unstrained; 0 fiber; 0 oxalate)
+Skim Milk (fat-free),Dairy,156,34,0.1,5.0,3.4,0.0,0.0,0.0,Low/Mod,USDA FDC (0 fiber; 0 oxalate)
+"Kefir (plain, lowfat)",Dairy,164,43,1.0,4.8,3.8,0.0,0.0,0.0,Low/Mod,USDA FDC (0 fiber; 0 oxalate)
+Tomato Juice (canned),Beverages,223,17,0.3,3.5,0.9,0.4,0.1,0.3,Low/Mod,USDA FDC (store-bought canned)
+Blackstrap Molasses,Concentrated,1464,290,0.1,74.7,0.0,0.0,0.0,0.0,Low/Mod,USDA FDC (0 fiber; high sugar)
+Prune Juice (packaged 100%),Beverages,276,71,0.0,17.5,0.6,1.0,1.0,0.0,Low/Mod,USDA FDC (canned/bottled; Harvard: low-mod oxalate 7mg/cup; high sorbitol)
+Mango (raw),Fruits,170,60,0.4,15.0,0.8,1.6,0.5,1.1,Low/Mod,USDA FDC (Harvard: very low oxalate 1mg/cup)
+Okra (raw),Vegetables,299,33,0.2,7.5,1.9,3.2,1.2,2.0,Low/Mod,USDA FDC; High oxalate (Harvard: 57mg/0.5 cup)
+Green Beans (raw),Vegetables,211,31,0.2,7.0,1.8,2.7,0.8,1.9,Low/Mod,USDA FDC (Harvard: moderate oxalate 13.6mg/0.5 cup cooked)
