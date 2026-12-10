@@ -16,7 +16,7 @@ Outputs:
   - charts/02_bubble_sweet_spot.png        : Sweet Spot Zoom
   - charts/03_easiest_sources_ranking.png  : Top 30 easiest sources stacked by limiting factors
   - potassium_ranking.csv                  : Full 104-food ranked export
-  - interactive_chart.html                 : Interactive browser explorer
+  - index.html                             : Interactive browser explorer
 """
 
 import csv
@@ -723,6 +723,9 @@ def generate_interactive_html(rows: list[dict], medians: dict[str, float], out_p
   .grid {{ display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; flex: 1; min-height: 0; align-items: stretch; }}
   .card {{ background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 14px; position: relative; display: flex; flex-direction: column; min-height: 0; height: 100%; }}
   .card h2 {{ margin: 0 0 6px; font-size: 14px; color: #0F172A; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }}
+  .search-inp {{ flex: 1; min-width: 100px; max-width: 200px; font-size: 11.8px; padding: 4px 8px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #0F172A; outline: none; font-weight: 500; }}
+  .search-inp::placeholder {{ color: #64748B; }}
+  .search-inp:focus {{ border-color: #0F766E; background: #fff; }}
   .zoom-ctrl {{ display: inline-flex; align-items: center; gap: 6px; }}
   .zoom-btn {{ font-size: 14px; width: 26px; height: 26px; border-radius: 6px; border: 1px solid #CBD5E1; background: #F1F5F9; cursor: pointer; font-weight: 700; color: #0F172A; line-height: 1; }}
   .zoom-btn:hover:not(:disabled) {{ background: #0F766E; color: #fff; border-color: #0F766E; }}
@@ -755,7 +758,9 @@ def generate_interactive_html(rows: list[dict], medians: dict[str, float], out_p
   html.dark .ox-legend {{ color: #4ADE80 !important; }}
   html.dark .card {{ background: #1E293B; border-color: #334155; }}
   html.dark .card h2 {{ color: #F1F5F9; }}
-  html.dark #countLbl {{ color: #94A3B8 !important; }}
+  html.dark .search-inp {{ background: #0F172A; border-color: #334155; color: #E2E8F0; }}
+  html.dark .search-inp::placeholder {{ color: #94A3B8; }}
+  html.dark .search-inp:focus {{ border-color: #2DD4BF; background: #0F172A; }}
   html.dark .pop-btn, html.dark .corner-btn, html.dark .zoom-btn {{ background: #0F172A; border-color: #334155; color: #E2E8F0; }}
   html.dark .pop-btn:hover, html.dark .pop-btn.open, html.dark .corner-btn.active, html.dark .zoom-btn:hover:not(:disabled) {{ background: #0F766E; border-color: #0F766E; color: #fff; }}
   html.dark .corner-btn:hover:not(.active) {{ background: #334155; color: #F8FAFC; }}
@@ -783,12 +788,11 @@ def generate_interactive_html(rows: list[dict], medians: dict[str, float], out_p
       <button class="corner-btn" id="themeBtn" title="Toggle Dark Theme">🌙 Dark</button>
     </div>
   </div>
-  <div class="sub">X = Calories &nbsp;|&nbsp; Y = Soluble / 5 + Insoluble Fiber (g) &nbsp;|&nbsp; Bubble Size = Grams of Food &nbsp;|&nbsp; <b class="ox-legend" style="color:{HIGH_OXALATE_COLOR}">Dark Green = High Oxalate</b></div>
 
   <div class="grid">
     <div class="card">
       <h2>
-        <span id="chartTitle">Total kcal vs. Soluble/5 + Insoluble Fiber (g)</span>
+        <span id="chartTitle">Circle Size = Grams of Food needed for 1000mg of potasium</span>
         <div style="display:inline-flex;align-items:center;gap:8px;">
           <div class="zoom-ctrl">
             <button class="zoom-btn" id="zoomOut" title="Zoom out from origin">−</button>
@@ -814,7 +818,8 @@ def generate_interactive_html(rows: list[dict], medians: dict[str, float], out_p
     </div>
     <div class="card">
       <h2>
-        <span>Easiest Sources Ranking <span style="font-size:11.5px;color:#64748B;font-weight:500" id="countLbl"></span></span>
+        <span>K Foods Rank</span>
+        <input type="search" id="foodSearch" class="search-inp" placeholder="search food" aria-label="Search food" />
         <div class="pop-wrap" id="rankPopWrap">
           <button class="pop-btn" id="rankPopBtn">⚙ Rank Set ▾</button>
           <div class="popover pop-ranks" id="rankPop">
@@ -867,7 +872,7 @@ const ZOOM_LEVELS = [
 let activeCats = new Set(Object.keys(COLORS));
 let showHighOx = true;
 let colorByRank = false;
-let zoomIdx = 2; // Start at 3/5 (265 kcal x 25g)
+let zoomIdx = 0; // Start fully zoomed out (600 kcal x 30g)
 let hoveredFood = null;
 let computed = [];
 let renderedPts = [];
@@ -1012,15 +1017,24 @@ function update() {{
     d.rank = i + 1;
     if (colorByRank) d.fill = rankColor(d.rank, computed.length);
   }});
-  document.getElementById("countLbl").textContent = `${{computed.length}} foods shown`;
   syncZoomUI();
   renderTable();
   draw();
 }}
 
+document.getElementById("foodSearch").addEventListener("input", renderTable);
+
 function renderTable() {{
   const tb = document.getElementById("tbody");
-  tb.innerHTML = computed.map(d => `
+  const q = (document.getElementById("foodSearch").value || "").trim().toLowerCase();
+  const rows = q
+    ? computed.filter(d => d.food.toLowerCase().includes(q) || d.short.toLowerCase().includes(q))
+    : computed;
+  if (!rows.length) {{
+    tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748B;padding:14px;">No matching foods</td></tr>';
+    return;
+  }}
+  tb.innerHTML = rows.map(d => `
     <tr data-food="${{d.food.replace(/"/g, '&quot;')}}" class="${{d.food === hoveredFood ? 'hl' : ''}}">
       <td><b>${{d.rank}}</b></td>
       <td><span class="dot" style="background:${{d.fill}};margin-right:5px"></span>${{d.short}}${{d.ox === "High" ? '<span class="ox-tag">High Ox</span>' : ''}}</td>
@@ -1234,7 +1248,7 @@ def main():
         chart_02_sweet_spot_zoom(rows, charts_dir / "02_bubble_sweet_spot.png")
         chart_03_easiest_sources_ranking(rows, medians, charts_dir / "03_easiest_sources_ranking.png")
 
-    generate_interactive_html(rows, medians, base_dir / "interactive_chart.html")
+    generate_interactive_html(rows, medians, base_dir / "index.html")
 
     high_ox_count = sum(1 for r in rows if r["oxalate"] == "High")
     print(f"\nLoaded {len(rows)} foods ({high_ox_count} High Oxalate).\n")

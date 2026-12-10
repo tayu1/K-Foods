@@ -2,8 +2,8 @@ rank,food,category,oxalate,k_100g,grams_1gK,cal_total_1gK,fat_1gK,net_carbs_1gK,
 1,Blackstrap Molasses,Concentrated,Low/Mod,1464.0,68.306,198.087,0.068,51.025,0.0,0.0,0.0,0.0,0.0,0.0,0.027,0.134,0.0,0.16,Calories,USDA FDC (0 fiber; high sugar)
 2,Clams (cooked),Fish & Seafood,Low/Mod,534.0,187.266,235.955,3.184,8.24,40.637,0.0,0.0,0.0,0.0,0.0,0.073,0.159,0.0,0.232,Calories,USDA FDC (moist heat; 0 fiber; 0 oxalate)
 3,Halibut (cooked),Fish & Seafood,Low/Mod,449.0,222.717,247.216,3.563,0.0,50.111,0.0,0.0,0.0,0.0,0.0,0.087,0.167,0.0,0.254,Calories,USDA FDC (dry heat; 0 fiber; 0 oxalate)
-4,Watercress (raw),Greens,Low/Mod,330.0,303.03,33.333,0.303,2.424,6.97,0.606,0.909,1.03,1.515,0.108,0.118,0.022,0.023,0.271,Food Weight,USDA SR/FDC
-5,Coconut Water (packaged 100%),Beverages,Low/Mod,190.0,526.316,100.0,0.0,24.737,0.0,0.0,0.0,0.0,0.0,0.0,0.205,0.067,0.0,0.273,Food Weight,Store-bought average (Vita Coco/Zico/Goya ~170-205mg K; 0g fiber)
+4,Coconut Water (packaged 100%),Beverages,Low/Mod,200.0,500.0,95.0,0.0,23.5,0.0,0.0,0.0,0.0,0.0,0.0,0.195,0.064,0.0,0.259,Food Weight,Store-bought average (Vita Coco/Zico/Goya ~170-205mg K; 0g fiber)
+5,Watercress (raw),Greens,Low/Mod,330.0,303.03,33.333,0.303,2.424,6.97,0.606,0.909,1.03,1.515,0.108,0.118,0.022,0.023,0.271,Food Weight,USDA SR/FDC
 6,Pumpkin (raw),Vegetables,Low/Mod,340.0,294.118,76.471,0.294,17.647,2.941,0.588,0.882,1.0,1.471,0.105,0.115,0.052,0.022,0.293,Food Weight,USDA SR/FDC
 7,"Yogurt (plain, lowfat)",Dairy,Low/Mod,234.0,427.35,269.231,6.838,29.915,22.65,0.0,0.0,0.0,0.0,0.0,0.167,0.182,0.0,0.348,Calories,USDA FDC (regular unstrained; 0 fiber; 0 oxalate)
 8,Jerusalem Artichoke (cooked),Roots & Tubers,Low/Mod,420.0,238.095,97.619,0.238,22.381,3.81,3.095,0.714,1.333,3.81,0.085,0.093,0.066,0.118,0.361,Soluble Fiber,USDA FDC (boiled; mostly soluble inulin fiber)
