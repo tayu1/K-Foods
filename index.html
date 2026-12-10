@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Potassium Sources Explorer — 99 Foods (Per 1,000 mg K)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #F5F5DC;
+      color: #0F172A;
+    }
+
+    .wrap {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 10px 18px 12px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .sub {
+      color: #475569;
+      font-size: 12.2px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .pop-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .pop-btn {
+      font-size: 11.8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      background: #F1F5F9;
+      cursor: pointer;
+      font-weight: 600;
+      color: #0F172A;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pop-btn:hover,
+    .pop-btn.open {
+      background: #0F766E;
+      color: #fff;
+      border-color: #0F766E;
+    }
+
+    .corner-btn {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      background: #F1F5F9;
+      cursor: pointer;
+      font-weight: 600;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all .15s;
+    }
+
+    .corner-btn:hover {
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+
+    .corner-btn.active {
+      background: #0F766E;
+      color: #fff;
+      border-color: #0F766E;
+    }
+
+    .grad-swatch {
+      width: 18px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+      background: linear-gradient(90deg, #16A34A, #EAB308, #DC2626);
+    }
+
+    .popover {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 50;
+      display: none;
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+    }
+
+    .popover.open {
+      display: block;
+    }
+
+    .pop-cats {
+      width: 320px;
+    }
+
+    .pop-ranks {
+      width: 270px;
+    }
+
+    .pop-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .pop-mini {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      cursor: pointer;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .pop-mini:hover {
+      background: #E2E8F0;
+    }
+
+    .ctrl {
+      margin-bottom: 10px;
+    }
+
+    .ctrl:last-child {
+      margin-bottom: 0;
+    }
+
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    .ctrl span.val {
+      color: #0F766E;
+      font-weight: 700;
+    }
+
+    .ctrl input[type=range] {
+      width: 100%;
+      accent-color: #0F766E;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .cat-btn {
+      border: 1px solid #CBD5E1;
+      background: #fff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.4px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: opacity .15s;
+    }
+
+    .cat-btn.ox-btn {
+      border-color: #14532D;
+      background: #ECFDF5;
+      color: #14532D;
+    }
+
+    .cat-btn.off {
+      opacity: 0.35;
+      text-decoration: line-through;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #0F172A;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .zoom-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zoom-btn {
+      font-size: 14px;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      background: #F1F5F9;
+      cursor: pointer;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1;
+    }
+
+    .zoom-btn:hover:not(:disabled) {
+      background: #0F766E;
+      color: #fff;
+      border-color: #0F766E;
+    }
+
+    .zoom-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .zoom-lbl {
+      font-size: 11.5px;
+      color: #475569;
+      font-weight: 600;
+      text-align: center;
+      padding: 0 2px;
+    }
+
+    canvas {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: block;
+      cursor: crosshair;
+    }
+
+    #tooltip {
+      position: fixed;
+      pointer-events: none;
+      display: none;
+      z-index: 99;
+      background: rgba(15, 23, 42, 0.96);
+      color: #F8FAFC;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.2px;
+      line-height: 1.5;
+      max-width: 315px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.8px;
+    }
+
+    th {
+      text-align: left;
+      padding: 6px 5px;
+      border-bottom: 2px solid #E2E8F0;
+      color: #475569;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 2;
+    }
+
+    td {
+      padding: 4.5px 5px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+
+    tbody tr.hl {
+      background: #CCFBF1 !important;
+      box-shadow: inset 3px 0 0 #0F766E;
+    }
+
+    .tbl-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .ox-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: #14532D;
+      color: #fff;
+      margin-left: 4px;
+    }
+
+    @media (max-width: 1040px) {
+
+      html,
+      body {
+        height: auto;
+      }
+
+      .wrap {
+        height: auto;
+        overflow: visible;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        flex: none;
+      }
+
+      .card {
+        height: auto;
+      }
+
+      canvas {
+        height: 440px;
+        flex: none;
+      }
+
+      .tbl-wrap {
+        max-height: 420px;
+        flex: none;
+      }
+    }
+
+    html.dark,
+    html.dark body {
+      background: #0B1120;
+      color: #E2E8F0;
+    }
+
+    html.dark .sub {
+      color: #94A3B8;
+    }
+
+    html.dark .ox-legend {
+      color: #4ADE80 !important;
+    }
+
+    html.dark .card {
+      background: #1E293B;
+      border-color: #334155;
+    }
+
+    html.dark .card h2 {
+      color: #F1F5F9;
+    }
+
+    html.dark #countLbl {
+      color: #94A3B8 !important;
+    }
+
+    html.dark .pop-btn,
+    html.dark .corner-btn,
+    html.dark .zoom-btn {
+      background: #0F172A;
+      border-color: #334155;
+      color: #E2E8F0;
+    }
+
+    html.dark .pop-btn:hover,
+    html.dark .pop-btn.open,
+    html.dark .corner-btn.active,
+    html.dark .zoom-btn:hover:not(:disabled) {
+      background: #0F766E;
+      border-color: #0F766E;
+      color: #fff;
+    }
+
+    html.dark .corner-btn:hover:not(.active) {
+      background: #334155;
+      color: #F8FAFC;
+    }
+
+    html.dark .zoom-lbl {
+      color: #94A3B8;
+    }
+
+    html.dark .popover {
+      background: #1E293B;
+      border-color: #334155;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    html.dark .pop-hdr,
+    html.dark .ctrl label {
+      color: #E2E8F0;
+    }
+
+    html.dark .pop-mini {
+      background: #0F172A;
+      border-color: #334155;
+      color: #CBD5E1;
+    }
+
+    html.dark .pop-mini:hover {
+      background: #334155;
+    }
+
+    html.dark .cat-btn {
+      background: #0F172A;
+      border-color: #334155;
+      color: #E2E8F0;
+    }
+
+    html.dark .cat-btn.ox-btn {
+      background: #064E3B;
+      border-color: #10B981;
+      color: #A7F3D0;
+    }
+
+    html.dark th {
+      background: #1E293B;
+      border-bottom-color: #334155;
+      color: #94A3B8;
+    }
+
+    html.dark td {
+      border-bottom-color: #334155;
+      color: #E2E8F0;
+    }
+
+    html.dark tbody tr.hl {
+      background: #134E4A !important;
+      box-shadow: inset 3px 0 0 #2DD4BF;
+    }
+
+    html.dark #tooltip {
+      background: rgba(2, 6, 23, 0.96);
+      border: 1px solid #334155;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <h1>Potassium Sources Explorer — 99 Foods (per 1,000 mg K)</h1>
+      <div style="display:inline-flex;align-items:center;gap:6px;">
+        <button class="corner-btn" id="colorRankBtn"
+          title="Toggle bubble color between Category and Rank (Green → Red)">
+          <span class="grad-swatch"></span>Color by Rank
+        </button>
+        <button class="corner-btn" id="themeBtn" title="Toggle Dark Theme">🌙 Dark</button>
+      </div>
+    </div>
+    <div class="sub">X = Calories &nbsp;|&nbsp; Y = Soluble / 5 + Insoluble Fiber (g) &nbsp;|&nbsp; Bubble Size = Grams
+      of Food &nbsp;|&nbsp; <b class="ox-legend" style="color:#14532D">Dark Green = High Oxalate</b></div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>
+          <span id="chartTitle">Total kcal vs. Soluble/5 + Insoluble Fiber (g)</span>
+          <div style="display:inline-flex;align-items:center;gap:8px;">
+            <div class="zoom-ctrl">
+              <button class="zoom-btn" id="zoomOut" title="Zoom out from origin">−</button>
+              <span class="zoom-lbl" id="zoomLbl">zoom</span>
+              <button class="zoom-btn" id="zoomIn" title="Zoom in toward origin">+</button>
+            </div>
+            <div class="pop-wrap" id="catPopWrap">
+              <button class="pop-btn" id="catPopBtn">Categories ▾</button>
+              <div class="popover pop-cats" id="catPop">
+                <div class="pop-hdr">
+                  <span>Filter Categories</span>
+                  <span style="display:inline-flex;gap:4px;">
+                    <button class="pop-mini" id="catAll">All</button>
+                    <button class="pop-mini" id="catNone">None</button>
+                  </span>
+                </div>
+                <div class="cats" id="cats"></div>
+              </div>
+            </div>
+          </div>
+        </h2>
+        <canvas id="chart"></canvas>
+      </div>
+      <div class="card">
+        <h2>
+          <span>Easiest Sources Ranking <span style="font-size:11.5px;color:#64748B;font-weight:500"
+              id="countLbl"></span></span>
+          <div class="pop-wrap" id="rankPopWrap">
+            <button class="pop-btn" id="rankPopBtn">⚙ Rank Set ▾</button>
+            <div class="popover pop-ranks" id="rankPop">
+              <div class="pop-hdr">
+                <span>Ranking Weights</span>
+                <button class="pop-mini" id="rankReset">Reset</button>
+              </div>
+              <div class="ctrl">
+                <label>Fiber Power (SF/5 + ISF) <span class="val" id="v-fib">5.0x</span></label>
+                <input type="range" id="w-fib" min="0" max="10" step="0.5" value="5" />
+              </div>
+              <div class="ctrl">
+                <label>Food Weight (g) Power <span class="val" id="v-grams">2.0x</span></label>
+                <input type="range" id="w-grams" min="0" max="10" step="0.5" value="2" />
+              </div>
+              <div class="ctrl">
+                <label>Calories Power <span class="val" id="v-cal">9.0x</span></label>
+                <input type="range" id="w-cal" min="0" max="10" step="0.5" value="9" />
+              </div>
+            </div>
+          </div>
+        </h2>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Food</th>
+                <th>g</th>
+                <th id="calColHdr">kcal</th>
+                <th>Fiber</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="tooltip"></div>
+
+  <script>
+    const RAW = [{ "food": "Blackstrap Molasses", "short": "Blackstrap Molasses", "cat": "Concentrated", "ox": "Low/Mod", "grams": 68.31, "calTot": 198.09, "fat": 0.07, "nc": 51.02, "prot": 0.0, "sf": 0.0, "isf": 0.0, "k100": 1464.0, "calTot100": 290.0, "fat100": 0.1, "carbs100": 74.7, "nc100": 74.7, "prot100": 0.0, "tf100": 0.0, "sf100": 0.0, "isf100": 0.0, "src": "USDA FDC (0 fiber; high sugar)" }, { "food": "Clams (cooked)", "short": "Clams", "cat": "Fish & Seafood", "ox": "Low/Mod", "grams": 187.27, "calTot": 235.96, "fat": 3.18, "nc": 8.24, "prot": 40.64, "sf": 0.0, "isf": 0.0, "k100": 534.0, "calTot100": 126.0, "fat100": 1.7, "carbs100": 4.4, "nc100": 4.4, "prot100": 21.7, "tf100": 0.0, "sf100": 0.0, "isf100": 0.0, "src": "USDA FDC (moist heat; 0 fiber; 0 oxalate)" }, { "food": "Halibut (cooked)", "short": "Halibut", "cat": "Fish & Seafood", "ox": "Low/Mod", "grams": 222.72, "calTot": 247.22, "fat": 3.56, "nc": 0.0, "prot": 50.11, "sf": 0.0, "isf": 0.0, "k100": 449.0, "calTot100": 111.0, "fat100": 1.6, "carbs100": 0.0, "nc100": 0.0, "prot100": 22.5, "tf100": 0.0, "sf100": 0.0, "isf100": 0.0, "src": "USDA FDC (dry heat; 0 fiber; 0 oxalate)" }, { "food": "Watercress (raw)", "short": "Watercress", "cat": "Greens", "ox": "Low/Mod", "grams": 303.03, "calTot": 33.33, "fat": 0.3, "nc": 2.42, "prot": 6.97, "sf": 0.61, "isf": 0.91, "k100": 330.0, "calTot100": 11.0, "fat100": 0.1, "carbs100": 1.3, "nc100": 0.8, "prot100": 2.3, "tf100": 0.5, "sf100": 0.2, "isf100": 0.3, "src": "USDA SR/FDC" }, { "food": "Coconut Water (packaged 100%)", "short": "Coconut Water", "cat": "Beverages", "ox": "Low/Mod", "grams": 526.32, "calTot": 100.0, "fat": 0.0, "nc": 24.74, "prot": 0.0, "sf": 0.0, "isf": 0.0, "k100": 190.0, "calTot100": 19.0, "fat100": 0.0, "carbs100": 4.7, "nc100": 4.7, "prot100": 0.0, "tf100": 0.0, "sf100": 0.0, "isf100": 0.0, "src": "Store-bought average (Vita Coco/Zico/Goya ~170-205mg K; 0g fiber)" }, { "food": "Pumpkin (raw)", "short": "Pumpkin", "cat": "Vegetables", "ox": "Low/Mod", "grams": 294.12, "calTot": 76.47, "fat": 0.29, "nc": 17.65, "prot": 2.94, "sf": 0.59, "isf": 0.88, "k100": 340.0, "calTot100": 26.0, "fat100": 0.1, "carbs100": 6.5, "nc100": 6.0, "prot100": 1.0, "tf100": 0.5, "sf100": 0.2, "isf100": 0.3, "src": "USDA SR/FDC" }, { "food": "Yogurt (plain, lowfat)", "short": "Yogurt (lowfat)", "cat": "Dairy", "ox": "Low/Mod", "grams": 427.35, "calTot": 269.23, "fat": 6.84, "nc": 29.91, "prot": 22.65, "sf": 0.0, "isf": 0.0, "k100": 234.0, "calTot100": 63.0, "fat100": 1.6, "carbs100": 7.0, "nc100": 7.0, "prot100": 5.3, "tf100": 0.0, "sf100": 0.0, "isf100": 0.0, "src": "USDA FDC (regular unstrained; 0 fiber; 0 oxalate)" }, { "food": "Jerusalem Artichoke (cooked)", "short": "Jerusalem Artichoke", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 238.1, "calTot": 97.62, "fat": 0.24, "nc": 22.38, "prot": 3.81, "sf": 3.1, "isf": 0.71, "k100": 420.0, "calTot100": 41.0, "fat100": 0.1, "carbs100": 11.0, "nc100": 9.4, "prot100": 1.6, "tf100": 1.6, "sf100": 1.3, "isf100": 0.3, "src": "USDA FDC (boiled; mostly soluble inulin fiber)" }, { "food": "Skim Milk (fat-free)", "short": "Skim Milk", "cat": "Dairy", "ox": "Low/Mod", "grams": 641.03, "calTot": 217.95, "fat": 0.64, "nc": 32.05, "prot": 21.79, "sf": 0.0, "isf": 0.0, "k100": 156.0, "calTot100": 34.0, "fat100": 0.1, "carbs100": 5.0, "nc100": 5.0, "prot100": 3.4, "tf100": 0.0, "sf100": 0.0, "isf100": 0.0, "src": "USDA FDC (0 fiber; 0 oxalate)" }, { "food": "Tomato Juice (canned)", "short": "Tomato Juice", "cat": "Beverages", "ox": "Low/Mod", "grams": 448.43, "calTot": 76.23, "fat": 1.35, "nc": 13.9, "prot": 4.04, "sf": 0.45, "isf": 1.35, "k100": 223.0, "calTot100": 17.0, "fat100": 0.3, "carbs100": 3.5, "nc100": 3.1, "prot100": 0.9, "tf100": 0.4, "sf100": 0.1, "isf100": 0.3, "src": "USDA FDC (store-bought canned)" }, { "food": "Kefir (plain, lowfat)", "short": "Kefir (lowfat)", "cat": "Dairy", "ox": "Low/Mod", "grams": 609.76, "calTot": 262.2, "fat": 6.1, "nc": 29.27, "prot": 23.17, "sf": 0.0, "isf": 0.0, "k100": 164.0, "calTot100": 43.0, "fat100": 1.0, "carbs100": 4.8, "nc100": 4.8, "prot100": 3.8, "tf100": 0.0, "sf100": 0.0, "isf100": 0.0, "src": "USDA FDC (0 fiber; 0 oxalate)" }, { "food": "Orange Juice (packaged 100%)", "short": "Orange Juice", "cat": "Beverages", "ox": "Low/Mod", "grams": 555.56, "calTot": 250.0, "fat": 1.11, "nc": 56.67, "prot": 3.89, "sf": 1.11, "isf": 0.0, "k100": 180.0, "calTot100": 45.0, "fat100": 0.2, "carbs100": 10.4, "nc100": 10.2, "prot100": 0.7, "tf100": 0.2, "sf100": 0.2, "isf100": 0.0, "src": "Store-bought average (Tropicana/Simply ~425-450mg per 240-250ml)" }, { "food": "Cod (Atlantic, cooked)", "short": "Cod", "cat": "Fish & Seafood", "ox": "Low/Mod", "grams": 409.84, "calTot": 430.33, "fat": 3.69, "nc": 0.0, "prot": 93.44, "sf": 0.0, "isf": 0.0, "k100": 244.0, "calTot100": 105.0, "fat100": 0.9, "carbs100": 0.0, "nc100": 0.0, "prot100": 22.8, "tf100": 0.0, "sf100": 0.0, "isf100": 0.0, "src": "USDA FDC (dry heat; 0 fiber; 0 oxalate)" }, { "food": "Prune Juice (packaged 100%)", "short": "Prune Juice", "cat": "Beverages", "ox": "Low/Mod", "grams": 362.32, "calTot": 257.25, "fat": 0.0, "nc": 59.78, "prot": 2.17, "sf": 3.62, "isf": 0.0, "k100": 276.0, "calTot100": 71.0, "fat100": 0.0, "carbs100": 17.5, "nc100": 16.5, "prot100": 0.6, "tf100": 1.0, "sf100": 1.0, "isf100": 0.0, "src": "USDA FDC (canned/bottled; Harvard: low-mod oxalate 7mg/cup; high sorbitol)" }, { "food": "Salmon (Atlantic, cooked)", "short": "Salmon", "cat": "Fish & Seafood", "ox": "Low/Mod", "grams": 260.42, "calTot": 536.46, "fat": 32.29, "nc": 0.0, "prot": 57.55, "sf": 0.0, "isf": 0.0, "k100": 384.0, "calTot100": 206.0, "fat100": 12.4, "carbs100": 0.0, "nc100": 0.0, "prot100": 22.1, "tf100": 0.0, "sf100": 0.0, "isf100": 0.0, "src": "USDA FDC (dry heat; 0 fiber; 0 oxalate)" }, { "food": "Common Mushrooms (White/Crimini/Portobello, raw)", "short": "Common Mush.", "cat": "Mushrooms", "ox": "Low/Mod", "grams": 265.25, "calTot": 58.36, "fat": 0.8, "nc": 6.9, "prot": 6.9, "sf": 0.53, "isf": 2.65, "k100": 377.0, "calTot100": 22.0, "fat100": 0.3, "carbs100": 3.8, "nc100": 2.6, "prot100": 2.6, "tf100": 1.2, "sf100": 0.2, "isf100": 1.0, "src": "USDA SR/FDC avg (White Button + Crimini + Portobello; Agaricus bisporus)" }, { "food": "Spinach (raw)", "short": "Spinach", "cat": "Greens", "ox": "High", "grams": 179.21, "calTot": 41.22, "fat": 0.72, "nc": 2.51, "prot": 5.2, "sf": 1.08, "isf": 2.87, "k100": 558.0, "calTot100": 23.0, "fat100": 0.4, "carbs100": 3.6, "nc100": 1.4, "prot100": 2.9, "tf100": 2.2, "sf100": 0.6, "isf100": 1.6, "src": "USDA Foundation/SR; Very high oxalate (~650-970 mg/100g)" }, { "food": "Tuna (light, cooked)", "short": "Tuna", "cat": "Fish & Seafood", "ox": "Low/Mod", "grams": 396.83, "calTot": 523.81, "fat": 5.16, "nc": 0.0, "prot": 111.9, "sf": 0.0, "isf": 0.0, "k100": 252.0, "calTot100": 132.0, "fat100": 1.3, "carbs100": 0.0, "nc100": 0.0, "prot100": 28.2, "tf100": 0.0, "sf100": 0.0, "isf100": 0.0, "src": "USDA FDC (cooked; 0 fiber; 0 oxalate)" }, { "food": "Beet Greens (raw)", "short": "Beet Greens", "cat": "Greens", "ox": "High", "grams": 131.23, "calTot": 28.87, "fat": 0.13, "nc": 0.79, "prot": 2.89, "sf": 1.44, "isf": 3.41, "k100": 762.0, "calTot100": 22.0, "fat100": 0.1, "carbs100": 4.3, "nc100": 0.6, "prot100": 2.2, "tf100": 3.7, "sf100": 1.1, "isf100": 2.6, "src": "USDA SR/FDC; Very high oxalate (~450-600+ mg/100g)" }, { "food": "Swiss Chard (raw)", "short": "Swiss Chard", "cat": "Greens", "ox": "High", "grams": 263.85, "calTot": 50.13, "fat": 0.53, "nc": 5.54, "prot": 4.75, "sf": 1.32, "isf": 2.9, "k100": 379.0, "calTot100": 19.0, "fat100": 0.2, "carbs100": 3.7, "nc100": 2.1, "prot100": 1.8, "tf100": 1.6, "sf100": 0.5, "isf100": 1.1, "src": "USDA SR/FDC; Very high oxalate (~450-500 mg/100g)" }, { "food": "Bok Choy / Pak Choi (raw)", "short": "Bok Choy", "cat": "Greens", "ox": "Low/Mod", "grams": 396.83, "calTot": 51.59, "fat": 0.79, "nc": 4.76, "prot": 5.95, "sf": 1.59, "isf": 2.38, "k100": 252.0, "calTot100": 13.0, "fat100": 0.2, "carbs100": 2.2, "nc100": 1.2, "prot100": 1.5, "tf100": 1.0, "sf100": 0.4, "isf100": 0.6, "src": "USDA SR/FDC" }, { "food": "Acorn Squash (raw)", "short": "Acorn Squash", "cat": "Vegetables", "ox": "Low/Mod", "grams": 288.18, "calTot": 115.27, "fat": 0.29, "nc": 25.65, "prot": 2.31, "sf": 2.02, "isf": 2.31, "k100": 347.0, "calTot100": 40.0, "fat100": 0.1, "carbs100": 10.4, "nc100": 8.9, "prot100": 0.8, "tf100": 1.5, "sf100": 0.7, "isf100": 0.8, "src": "USDA SR/FDC" }, { "food": "Cantaloupe (raw)", "short": "Cantaloupe", "cat": "Fruits", "ox": "Low/Mod", "grams": 374.53, "calTot": 127.34, "fat": 0.75, "nc": 27.34, "prot": 3.0, "sf": 1.12, "isf": 2.25, "k100": 267.0, "calTot100": 34.0, "fat100": 0.2, "carbs100": 8.2, "nc100": 7.3, "prot100": 0.8, "tf100": 0.9, "sf100": 0.3, "isf100": 0.6, "src": "USDA Foundation/SR" }, { "food": "Potato (baked, with skin)", "short": "Potato (baked)", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 188.32, "calTot": 175.14, "fat": 0.19, "nc": 35.78, "prot": 4.71, "sf": 1.69, "isf": 2.45, "k100": 531.0, "calTot100": 93.0, "fat100": 0.1, "carbs100": 21.2, "nc100": 19.0, "prot100": 2.5, "tf100": 2.2, "sf100": 0.9, "isf100": 1.3, "src": "USDA Foundation/SR; High oxalate (~97 mg/100g w/ skin)" }, { "food": "Zucchini (raw, skin on)", "short": "Zucchini", "cat": "Vegetables", "ox": "Low/Mod", "grams": 383.14, "calTot": 65.13, "fat": 1.15, "nc": 8.05, "prot": 4.6, "sf": 1.15, "isf": 2.68, "k100": 261.0, "calTot100": 17.0, "fat100": 0.3, "carbs100": 3.1, "nc100": 2.1, "prot100": 1.2, "tf100": 1.0, "sf100": 0.3, "isf100": 0.7, "src": "USDA SR/FDC" }, { "food": "Arugula (raw)", "short": "Arugula", "cat": "Greens", "ox": "Low/Mod", "grams": 271.0, "calTot": 67.75, "fat": 1.9, "nc": 5.69, "prot": 7.05, "sf": 1.08, "isf": 3.25, "k100": 369.0, "calTot100": 25.0, "fat100": 0.7, "carbs100": 3.7, "nc100": 2.1, "prot100": 2.6, "tf100": 1.6, "sf100": 0.4, "isf100": 1.2, "src": "USDA SR/FDC" }, { "food": "Tomato Paste (canned)", "short": "Tomato Paste", "cat": "Concentrated", "ox": "Low/Mod", "grams": 102.88, "calTot": 94.65, "fat": 0.51, "nc": 15.53, "prot": 4.42, "sf": 0.72, "isf": 3.81, "k100": 972.0, "calTot100": 92.0, "fat100": 0.5, "carbs100": 19.5, "nc100": 15.1, "prot100": 4.3, "tf100": 4.4, "sf100": 0.7, "isf100": 3.7, "src": "Store-bought/USDA Foundation avg; High oxalate (~130-160 mg/100g)" }, { "food": "Celeriac (cooked)", "short": "Celeriac", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 373.13, "calTot": 100.75, "fat": 0.75, "nc": 17.54, "prot": 3.73, "sf": 1.87, "isf": 2.61, "k100": 268.0, "calTot100": 27.0, "fat100": 0.2, "carbs100": 5.9, "nc100": 4.7, "prot100": 1.0, "tf100": 1.2, "sf100": 0.5, "isf100": 0.7, "src": "USDA FDC (boiled drained)" }, { "food": "Coriander / Cilantro (raw)", "short": "Coriander", "cat": "Greens", "ox": "Low/Mod", "grams": 191.94, "calTot": 44.15, "fat": 0.96, "nc": 1.73, "prot": 4.03, "sf": 1.54, "isf": 3.84, "k100": 521.0, "calTot100": 23.0, "fat100": 0.5, "carbs100": 3.7, "nc100": 0.9, "prot100": 2.1, "tf100": 2.8, "sf100": 0.8, "isf100": 2.0, "src": "USDA SR/FDC" }, { "food": "Honeydew Melon (raw)", "short": "Honeydew Melon", "cat": "Fruits", "ox": "Low/Mod", "grams": 438.6, "calTot": 157.89, "fat": 0.44, "nc": 36.4, "prot": 2.19, "sf": 0.88, "isf": 2.63, "k100": 228.0, "calTot100": 36.0, "fat100": 0.1, "carbs100": 9.1, "nc100": 8.3, "prot100": 0.5, "tf100": 0.8, "sf100": 0.2, "isf100": 0.6, "src": "USDA SR/FDC" }, { "food": "Cucumber (raw, skin on)", "short": "Cucumber", "cat": "Vegetables", "ox": "Low/Mod", "grams": 680.27, "calTot": 102.04, "fat": 0.68, "nc": 21.09, "prot": 4.76, "sf": 1.36, "isf": 2.04, "k100": 147.0, "calTot100": 15.0, "fat100": 0.1, "carbs100": 3.6, "nc100": 3.1, "prot100": 0.7, "tf100": 0.5, "sf100": 0.2, "isf100": 0.3, "src": "USDA SR/FDC" }, { "food": "Potato (raw, with skin)", "short": "Potato", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 237.53, "calTot": 182.9, "fat": 0.24, "nc": 36.34, "prot": 4.75, "sf": 2.14, "isf": 3.09, "k100": 421.0, "calTot100": 77.0, "fat100": 0.1, "carbs100": 17.5, "nc100": 15.3, "prot100": 2.0, "tf100": 2.2, "sf100": 0.9, "isf100": 1.3, "src": "USDA Foundation/SR; High oxalate (skin-on)" }, { "food": "Butternut Squash (raw)", "short": "Butternut Squash", "cat": "Vegetables", "ox": "Low/Mod", "grams": 284.09, "calTot": 127.84, "fat": 0.28, "nc": 27.56, "prot": 2.84, "sf": 2.56, "isf": 3.12, "k100": 352.0, "calTot100": 45.0, "fat100": 0.1, "carbs100": 11.7, "nc100": 9.7, "prot100": 1.0, "tf100": 2.0, "sf100": 0.9, "isf100": 1.1, "src": "USDA SR/FDC" }, { "food": "Parsley (raw)", "short": "Parsley", "cat": "Greens", "ox": "High", "grams": 180.51, "calTot": 64.98, "fat": 1.44, "nc": 5.42, "prot": 5.42, "sf": 1.81, "isf": 4.15, "k100": 554.0, "calTot100": 36.0, "fat100": 0.8, "carbs100": 6.3, "nc100": 3.0, "prot100": 3.0, "tf100": 3.3, "sf100": 1.0, "isf100": 2.3, "src": "USDA SR/FDC; Very high oxalate (~120-170 mg/100g)" }, { "food": "Dried Apricots", "short": "Dried Apricots", "cat": "Dried Fruits", "ox": "Low/Mod", "grams": 86.06, "calTot": 207.4, "fat": 0.43, "nc": 47.59, "prot": 2.93, "sf": 2.84, "isf": 3.44, "k100": 1162.0, "calTot100": 241.0, "fat100": 0.5, "carbs100": 62.6, "nc100": 55.3, "prot100": 3.4, "tf100": 7.3, "sf100": 3.3, "isf100": 4.0, "src": "USDA SR/FDC (store-bought sulfured)" }, { "food": "Plantain (boiled)", "short": "Plantain", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 215.05, "calTot": 240.86, "fat": 0.43, "nc": 62.15, "prot": 1.72, "sf": 1.72, "isf": 3.23, "k100": 465.0, "calTot100": 112.0, "fat100": 0.2, "carbs100": 31.2, "nc100": 28.9, "prot100": 0.8, "tf100": 2.3, "sf100": 0.8, "isf100": 1.5, "src": "USDA FDC (boiled; Low oxalate)" }, { "food": "Yam (cooked)", "short": "Yam", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 149.25, "calTot": 173.13, "fat": 0.15, "nc": 34.48, "prot": 2.24, "sf": 1.79, "isf": 4.03, "k100": 670.0, "calTot100": 116.0, "fat100": 0.1, "carbs100": 27.0, "nc100": 23.1, "prot100": 1.5, "tf100": 3.9, "sf100": 1.2, "isf100": 2.7, "src": "USDA FDC (boiled/baked; Harvard: High oxalate ~40mg/0.5 cup)" }, { "food": "Celery (raw)", "short": "Celery", "cat": "Vegetables", "ox": "Low/Mod", "grams": 384.62, "calTot": 53.85, "fat": 0.77, "nc": 5.38, "prot": 2.69, "sf": 2.31, "isf": 3.85, "k100": 260.0, "calTot100": 14.0, "fat100": 0.2, "carbs100": 3.0, "nc100": 1.4, "prot100": 0.7, "tf100": 1.6, "sf100": 0.6, "isf100": 1.0, "src": "USDA SR/FDC; High oxalate (Harvard: ~38 mg/100g)" }, { "food": "Cauliflower (raw)", "short": "Cauliflower", "cat": "Vegetables", "ox": "Low/Mod", "grams": 334.45, "calTot": 83.61, "fat": 1.0, "nc": 10.03, "prot": 6.35, "sf": 2.68, "isf": 4.01, "k100": 299.0, "calTot100": 25.0, "fat100": 0.3, "carbs100": 5.0, "nc100": 3.0, "prot100": 1.9, "tf100": 2.0, "sf100": 0.8, "isf100": 1.2, "src": "USDA SR/FDC" }, { "food": "Potato (boiled, peeled)", "short": "Potato (boiled, peeled)", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 304.88, "calTot": 262.2, "fat": 0.3, "nc": 55.79, "prot": 5.18, "sf": 2.13, "isf": 3.35, "k100": 328.0, "calTot100": 86.0, "fat100": 0.1, "carbs100": 20.1, "nc100": 18.3, "prot100": 1.7, "tf100": 1.8, "sf100": 0.7, "isf100": 1.1, "src": "USDA FDC (peeling + boiling removes most oxalates)" }, { "food": "Sweet Potato (baked, skin on)", "short": "Sweet Potato (baked)", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 210.53, "calTot": 189.47, "fat": 0.42, "nc": 36.63, "prot": 4.21, "sf": 3.16, "isf": 3.79, "k100": 475.0, "calTot100": 90.0, "fat100": 0.2, "carbs100": 20.7, "nc100": 17.4, "prot100": 2.0, "tf100": 3.3, "sf100": 1.5, "isf100": 1.8, "src": "USDA SR/FDC; High oxalate (~56-141 mg/100g)" }, { "food": "Tomato (raw)", "short": "Tomato", "cat": "Vegetables", "ox": "Low/Mod", "grams": 421.94, "calTot": 75.95, "fat": 0.84, "nc": 11.39, "prot": 3.8, "sf": 0.42, "isf": 4.64, "k100": 237.0, "calTot100": 18.0, "fat100": 0.2, "carbs100": 3.9, "nc100": 2.7, "prot100": 0.9, "tf100": 1.2, "sf100": 0.1, "isf100": 1.1, "src": "USDA Foundation/SR" }, { "food": "Raisins", "short": "Raisins", "cat": "Dried Fruits", "ox": "Low/Mod", "grams": 133.51, "calTot": 399.2, "fat": 0.67, "nc": 100.8, "prot": 4.14, "sf": 1.47, "isf": 3.47, "k100": 749.0, "calTot100": 299.0, "fat100": 0.5, "carbs100": 79.2, "nc100": 75.5, "prot100": 3.1, "tf100": 3.7, "sf100": 1.1, "isf100": 2.6, "src": "USDA SR/FDC (Harvard 2024: low 2.5 mg/oz)" }, { "food": "Fennel Bulb (raw)", "short": "Fennel Bulb", "cat": "Vegetables", "ox": "Low/Mod", "grams": 241.55, "calTot": 74.88, "fat": 0.48, "nc": 10.14, "prot": 2.9, "sf": 2.66, "isf": 4.83, "k100": 414.0, "calTot100": 31.0, "fat100": 0.2, "carbs100": 7.3, "nc100": 4.2, "prot100": 1.2, "tf100": 3.1, "sf100": 1.1, "isf100": 2.0, "src": "USDA SR/FDC" }, { "food": "Radish (raw)", "short": "Radish", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 429.18, "calTot": 68.67, "fat": 0.43, "nc": 7.73, "prot": 3.0, "sf": 2.15, "isf": 4.72, "k100": 233.0, "calTot100": 16.0, "fat100": 0.1, "carbs100": 3.4, "nc100": 1.8, "prot100": 0.7, "tf100": 1.6, "sf100": 0.5, "isf100": 1.1, "src": "USDA SR/FDC" }, { "food": "Broccoli (raw)", "short": "Broccoli", "cat": "Vegetables", "ox": "Low/Mod", "grams": 316.46, "calTot": 107.59, "fat": 1.27, "nc": 12.66, "prot": 8.86, "sf": 3.8, "isf": 4.43, "k100": 316.0, "calTot100": 34.0, "fat100": 0.4, "carbs100": 6.6, "nc100": 4.0, "prot100": 2.8, "tf100": 2.6, "sf100": 1.2, "isf100": 1.4, "src": "USDA Foundation/SR" }, { "food": "Watermelon (raw)", "short": "Watermelon", "cat": "Fruits", "ox": "Low/Mod", "grams": 892.86, "calTot": 267.86, "fat": 1.79, "nc": 64.29, "prot": 5.36, "sf": 0.89, "isf": 2.68, "k100": 112.0, "calTot100": 30.0, "fat100": 0.2, "carbs100": 7.6, "nc100": 7.2, "prot100": 0.6, "tf100": 0.4, "sf100": 0.1, "isf100": 0.3, "src": "USDA Foundation/SR" }, { "food": "Carrots (raw)", "short": "Carrots", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 312.5, "calTot": 128.12, "fat": 0.62, "nc": 21.25, "prot": 2.81, "sf": 4.38, "isf": 4.38, "k100": 320.0, "calTot100": 41.0, "fat100": 0.2, "carbs100": 9.6, "nc100": 6.8, "prot100": 0.9, "tf100": 2.8, "sf100": 1.4, "isf100": 1.4, "src": "USDA Foundation/SR" }, { "food": "Apricot (raw)", "short": "Apricot", "cat": "Fruits", "ox": "Low/Mod", "grams": 386.1, "calTot": 185.33, "fat": 1.54, "nc": 35.14, "prot": 5.41, "sf": 3.47, "isf": 4.25, "k100": 259.0, "calTot100": 48.0, "fat100": 0.4, "carbs100": 11.1, "nc100": 9.1, "prot100": 1.4, "tf100": 2.0, "sf100": 0.9, "isf100": 1.1, "src": "USDA SR/FDC" }, { "food": "Brussels Sprouts (raw)", "short": "Brussels Sprouts", "cat": "Vegetables", "ox": "Low/Mod", "grams": 257.07, "calTot": 110.54, "fat": 0.77, "nc": 13.37, "prot": 8.74, "sf": 4.88, "isf": 4.88, "k100": 389.0, "calTot100": 43.0, "fat100": 0.3, "carbs100": 9.0, "nc100": 5.2, "prot100": 3.4, "tf100": 3.8, "sf100": 1.9, "isf100": 1.9, "src": "USDA SR/FDC" }, { "food": "Beets (raw)", "short": "Beets", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 307.69, "calTot": 132.31, "fat": 0.62, "nc": 20.92, "prot": 4.92, "sf": 3.38, "isf": 5.23, "k100": 325.0, "calTot100": 43.0, "fat100": 0.2, "carbs100": 9.6, "nc100": 6.8, "prot100": 1.6, "tf100": 2.8, "sf100": 1.1, "isf100": 1.7, "src": "USDA SR/FDC; High oxalate (~57-76 mg/100g)" }, { "food": "Peach (raw)", "short": "Peach", "cat": "Fruits", "ox": "Low/Mod", "grams": 526.32, "calTot": 205.26, "fat": 1.58, "nc": 42.11, "prot": 4.74, "sf": 3.68, "isf": 4.21, "k100": 190.0, "calTot100": 39.0, "fat100": 0.3, "carbs100": 9.5, "nc100": 8.0, "prot100": 0.9, "tf100": 1.5, "sf100": 0.7, "isf100": 0.8, "src": "USDA SR/FDC" }, { "food": "Prunes (dried)", "short": "Prunes (dried)", "cat": "Dried Fruits", "ox": "Low/Mod", "grams": 136.61, "calTot": 327.87, "fat": 0.55, "nc": 77.6, "prot": 3.01, "sf": 5.33, "isf": 4.37, "k100": 732.0, "calTot100": 240.0, "fat100": 0.4, "carbs100": 63.9, "nc100": 56.8, "prot100": 2.2, "tf100": 7.1, "sf100": 3.9, "isf100": 3.2, "src": "USDA SR/FDC (Harvard: 11 mg per 5 prunes)" }, { "food": "Red Cabbage (raw)", "short": "Red Cabbage", "cat": "Vegetables", "ox": "Low/Mod", "grams": 411.52, "calTot": 127.57, "fat": 0.82, "nc": 21.81, "prot": 5.76, "sf": 3.29, "isf": 5.35, "k100": 243.0, "calTot100": 31.0, "fat100": 0.2, "carbs100": 7.4, "nc100": 5.3, "prot100": 1.4, "tf100": 2.1, "sf100": 0.8, "isf100": 1.3, "src": "USDA SR/FDC" }, { "food": "Sweet Potato (raw, skin on)", "short": "Sweet Potato", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 296.74, "calTot": 255.19, "fat": 0.3, "nc": 50.74, "prot": 4.75, "sf": 4.15, "isf": 4.75, "k100": 337.0, "calTot100": 86.0, "fat100": 0.1, "carbs100": 20.1, "nc100": 17.1, "prot100": 1.6, "tf100": 3.0, "sf100": 1.4, "isf100": 1.6, "src": "USDA Foundation/SR; High oxalate" }, { "food": "Romaine Lettuce (raw)", "short": "Romaine Lettuce", "cat": "Greens", "ox": "Low/Mod", "grams": 404.86, "calTot": 68.83, "fat": 1.21, "nc": 4.86, "prot": 4.86, "sf": 2.43, "isf": 6.07, "k100": 247.0, "calTot100": 17.0, "fat100": 0.3, "carbs100": 3.3, "nc100": 1.2, "prot100": 1.2, "tf100": 2.1, "sf100": 0.6, "isf100": 1.5, "src": "USDA SR/FDC" }, { "food": "Shiitake Mushrooms (raw)", "short": "Shiitake Mush.", "cat": "Mushrooms", "ox": "Low/Mod", "grams": 328.95, "calTot": 111.84, "fat": 1.64, "nc": 14.14, "prot": 7.24, "sf": 1.97, "isf": 6.25, "k100": 304.0, "calTot100": 34.0, "fat100": 0.5, "carbs100": 6.8, "nc100": 4.3, "prot100": 2.2, "tf100": 2.5, "sf100": 0.6, "isf100": 1.9, "src": "USDA SR/FDC" }, { "food": "Banana (raw)", "short": "Banana", "cat": "Fruits", "ox": "Low/Mod", "grams": 306.75, "calTot": 273.01, "fat": 0.92, "nc": 61.96, "prot": 3.37, "sf": 2.45, "isf": 5.52, "k100": 326.0, "calTot100": 89.0, "fat100": 0.3, "carbs100": 22.8, "nc100": 20.2, "prot100": 1.1, "tf100": 2.6, "sf100": 0.8, "isf100": 1.8, "src": "USDA Foundation Foods retail Cavendish avg (326mg K)" }, { "food": "Kohlrabi (raw)", "short": "Kohlrabi", "cat": "Vegetables", "ox": "Low/Mod", "grams": 285.71, "calTot": 77.14, "fat": 0.29, "nc": 7.43, "prot": 4.86, "sf": 4.0, "isf": 6.29, "k100": 350.0, "calTot100": 27.0, "fat100": 0.1, "carbs100": 6.2, "nc100": 2.6, "prot100": 1.7, "tf100": 3.6, "sf100": 1.4, "isf100": 2.2, "src": "USDA SR/FDC" }, { "food": "Kiwi (raw)", "short": "Kiwi", "cat": "Fruits", "ox": "Low/Mod", "grams": 320.51, "calTot": 195.51, "fat": 1.6, "nc": 37.5, "prot": 3.53, "sf": 3.85, "isf": 5.77, "k100": 312.0, "calTot100": 61.0, "fat100": 0.5, "carbs100": 14.7, "nc100": 11.7, "prot100": 1.1, "tf100": 3.0, "sf100": 1.2, "isf100": 1.8, "src": "USDA SR/FDC; High oxalate (Harvard: 16 mg/fruit)" }, { "food": "Rutabaga (cooked)", "short": "Rutabaga", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 476.19, "calTot": 142.86, "fat": 0.95, "nc": 22.86, "prot": 4.29, "sf": 3.81, "isf": 5.71, "k100": 210.0, "calTot100": 30.0, "fat100": 0.2, "carbs100": 6.8, "nc100": 4.8, "prot100": 0.9, "tf100": 2.0, "sf100": 0.8, "isf100": 1.2, "src": "USDA FDC (boiled drained; Low oxalate)" }, { "food": "Asparagus (raw)", "short": "Asparagus", "cat": "Vegetables", "ox": "Low/Mod", "grams": 495.05, "calTot": 99.01, "fat": 0.5, "nc": 8.91, "prot": 10.89, "sf": 4.46, "isf": 5.94, "k100": 202.0, "calTot100": 20.0, "fat100": 0.1, "carbs100": 3.9, "nc100": 1.8, "prot100": 2.2, "tf100": 2.1, "sf100": 0.9, "isf100": 1.2, "src": "USDA SR/FDC" }, { "food": "Plum (raw)", "short": "Plum", "cat": "Fruits", "ox": "Low/Mod", "grams": 636.94, "calTot": 292.99, "fat": 1.91, "nc": 63.69, "prot": 4.46, "sf": 4.46, "isf": 4.46, "k100": 157.0, "calTot100": 46.0, "fat100": 0.3, "carbs100": 11.4, "nc100": 10.0, "prot100": 0.7, "tf100": 1.4, "sf100": 0.7, "isf100": 0.7, "src": "USDA SR/FDC" }, { "food": "Okra (raw)", "short": "Okra", "cat": "Vegetables", "ox": "Low/Mod", "grams": 334.45, "calTot": 110.37, "fat": 0.67, "nc": 14.38, "prot": 6.35, "sf": 4.01, "isf": 6.69, "k100": 299.0, "calTot100": 33.0, "fat100": 0.2, "carbs100": 7.5, "nc100": 4.3, "prot100": 1.9, "tf100": 3.2, "sf100": 1.2, "isf100": 2.0, "src": "USDA FDC; High oxalate (Harvard: 57mg/0.5 cup)" }, { "food": "Dates (Medjool)", "short": "Dates (Medjool)", "cat": "Dried Fruits", "ox": "Low/Mod", "grams": 143.68, "calTot": 397.99, "fat": 0.29, "nc": 98.13, "prot": 2.59, "sf": 3.88, "isf": 5.75, "k100": 696.0, "calTot100": 277.0, "fat100": 0.2, "carbs100": 75.0, "nc100": 68.3, "prot100": 1.8, "tf100": 6.7, "sf100": 2.7, "isf100": 4.0, "src": "USDA SR/FDC; High oxalate (Harvard: ~24 mg/date)" }, { "food": "Edamame (shelled, cooked)", "short": "Edamame", "cat": "Legumes", "ox": "Low/Mod", "grams": 229.36, "calTot": 277.52, "fat": 11.93, "nc": 8.49, "prot": 25.23, "sf": 6.65, "isf": 5.28, "k100": 436.0, "calTot100": 121.0, "fat100": 5.2, "carbs100": 8.9, "nc100": 3.7, "prot100": 11.0, "tf100": 5.2, "sf100": 2.9, "isf100": 2.3, "src": "USDA FDC (cooked; Harvard: ~7mg/cup)" }, { "food": "Turnip (raw)", "short": "Turnip", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 523.56, "calTot": 146.6, "fat": 0.52, "nc": 24.08, "prot": 4.71, "sf": 3.14, "isf": 6.28, "k100": 191.0, "calTot100": 28.0, "fat100": 0.1, "carbs100": 6.4, "nc100": 4.6, "prot100": 0.9, "tf100": 1.8, "sf100": 0.6, "isf100": 1.2, "src": "USDA SR/FDC" }, { "food": "Papaya (raw)", "short": "Papaya", "cat": "Fruits", "ox": "Low/Mod", "grams": 549.45, "calTot": 236.26, "fat": 1.65, "nc": 50.0, "prot": 2.75, "sf": 3.85, "isf": 5.49, "k100": 182.0, "calTot100": 43.0, "fat100": 0.3, "carbs100": 10.8, "nc100": 9.1, "prot100": 0.5, "tf100": 1.7, "sf100": 0.7, "isf100": 1.0, "src": "USDA SR/FDC" }, { "food": "Bell Pepper (Green, raw)", "short": "Bell Pepper (Green, raw)", "cat": "Vegetables", "ox": "Low/Mod", "grams": 571.43, "calTot": 114.29, "fat": 1.14, "nc": 16.57, "prot": 5.14, "sf": 3.43, "isf": 6.29, "k100": 175.0, "calTot100": 20.0, "fat100": 0.2, "carbs100": 4.6, "nc100": 2.9, "prot100": 0.9, "tf100": 1.7, "sf100": 0.6, "isf100": 1.1, "src": "USDA SR/FDC" }, { "food": "Bell Pepper (Red, raw)", "short": "Bell Pepper (Red, raw)", "cat": "Vegetables", "ox": "Low/Mod", "grams": 473.93, "calTot": 123.22, "fat": 1.42, "nc": 18.48, "prot": 4.74, "sf": 3.32, "isf": 6.64, "k100": 211.0, "calTot100": 26.0, "fat100": 0.3, "carbs100": 6.0, "nc100": 3.9, "prot100": 1.0, "tf100": 2.1, "sf100": 0.7, "isf100": 1.4, "src": "USDA SR/FDC" }, { "food": "Taro Root (cooked)", "short": "Taro Root", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 206.61, "calTot": 293.39, "fat": 0.21, "nc": 60.95, "prot": 1.03, "sf": 3.51, "isf": 7.02, "k100": 484.0, "calTot100": 142.0, "fat100": 0.1, "carbs100": 34.6, "nc100": 29.5, "prot100": 0.5, "tf100": 5.1, "sf100": 1.7, "isf100": 3.4, "src": "USDA FDC (cooked unsalted; High oxalate)" }, { "food": "White Beans (cooked)", "short": "White Beans", "cat": "Legumes", "ox": "Low/Mod", "grams": 178.25, "calTot": 247.77, "fat": 0.71, "nc": 33.51, "prot": 17.29, "sf": 3.92, "isf": 7.31, "k100": 561.0, "calTot100": 139.0, "fat100": 0.4, "carbs100": 25.1, "nc100": 18.8, "prot100": 9.7, "tf100": 6.3, "sf100": 2.2, "isf100": 4.1, "src": "USDA FDC (cooked unsalted; High oxalate like navy/cannellini)" }, { "food": "Cherries (sweet, raw)", "short": "Cherries", "cat": "Fruits", "ox": "Low/Mod", "grams": 450.45, "calTot": 283.78, "fat": 0.9, "nc": 62.61, "prot": 4.95, "sf": 2.7, "isf": 6.76, "k100": 222.0, "calTot100": 63.0, "fat100": 0.2, "carbs100": 16.0, "nc100": 13.9, "prot100": 1.1, "tf100": 2.1, "sf100": 0.6, "isf100": 1.5, "src": "USDA SR/FDC" }, { "food": "Kale (raw)", "short": "Kale", "cat": "Greens", "ox": "Low/Mod", "grams": 287.36, "calTot": 100.57, "fat": 2.59, "nc": 0.86, "prot": 8.33, "sf": 2.87, "isf": 8.91, "k100": 348.0, "calTot100": 35.0, "fat100": 0.9, "carbs100": 4.4, "nc100": 0.3, "prot100": 2.9, "tf100": 4.1, "sf100": 1.0, "isf100": 3.1, "src": "USDA Foundation/SR (Harvard 2024: low oxalate 0.7mg/cup)" }, { "food": "Mango (raw)", "short": "Mango", "cat": "Fruits", "ox": "Low/Mod", "grams": 588.24, "calTot": 352.94, "fat": 2.35, "nc": 78.82, "prot": 4.71, "sf": 2.94, "isf": 6.47, "k100": 170.0, "calTot100": 60.0, "fat100": 0.4, "carbs100": 15.0, "nc100": 13.4, "prot100": 0.8, "tf100": 1.6, "sf100": 0.5, "isf100": 1.1, "src": "USDA FDC (Harvard: very low oxalate 1mg/cup)" }, { "food": "Parsnips (raw)", "short": "Parsnips", "cat": "Roots & Tubers", "ox": "Low/Mod", "grams": 266.67, "calTot": 200.0, "fat": 0.8, "nc": 34.93, "prot": 3.2, "sf": 5.33, "isf": 7.73, "k100": 375.0, "calTot100": 75.0, "fat100": 0.3, "carbs100": 18.0, "nc100": 13.1, "prot100": 1.2, "tf100": 4.9, "sf100": 2.0, "isf100": 2.9, "src": "USDA SR/FDC; High oxalate (~30-45 mg/100g)" }, { "food": "Orange (raw)", "short": "Orange", "cat": "Fruits", "ox": "Low/Mod", "grams": 552.49, "calTot": 259.67, "fat": 0.55, "nc": 51.93, "prot": 4.97, "sf": 7.18, "isf": 6.08, "k100": 181.0, "calTot100": 47.0, "fat100": 0.1, "carbs100": 11.8, "nc100": 9.4, "prot100": 0.9, "tf100": 2.4, "sf100": 1.3, "isf100": 1.1, "src": "USDA SR/FDC" }, { "food": "Grapefruit (raw)", "short": "Grapefruit", "cat": "Fruits", "ox": "Low/Mod", "grams": 740.74, "calTot": 311.11, "fat": 0.74, "nc": 67.41, "prot": 5.93, "sf": 5.93, "isf": 5.93, "k100": 135.0, "calTot100": 42.0, "fat100": 0.1, "carbs100": 10.7, "nc100": 9.1, "prot100": 0.8, "tf100": 1.6, "sf100": 0.8, "isf100": 0.8, "src": "USDA SR/FDC" }, { "food": "Guava (raw)", "short": "Guava", "cat": "Fruits", "ox": "Low/Mod", "grams": 239.81, "calTot": 163.07, "fat": 2.4, "nc": 21.34, "prot": 6.24, "sf": 3.84, "isf": 9.11, "k100": 417.0, "calTot100": 68.0, "fat100": 1.0, "carbs100": 14.3, "nc100": 8.9, "prot100": 2.6, "tf100": 5.4, "sf100": 1.6, "isf100": 3.8, "src": "USDA SR/FDC" }, { "food": "Green Beans (raw)", "short": "Green Beans", "cat": "Vegetables", "ox": "Low/Mod", "grams": 473.93, "calTot": 146.92, "fat": 0.95, "nc": 20.38, "prot": 8.53, "sf": 3.79, "isf": 9.0, "k100": 211.0, "calTot100": 31.0, "fat100": 0.2, "carbs100": 7.0, "nc100": 4.3, "prot100": 1.8, "tf100": 2.7, "sf100": 0.8, "isf100": 1.9, "src": "USDA FDC (Harvard: moderate oxalate 13.6mg/0.5 cup cooked)" }, { "food": "Eggplant (raw)", "short": "Eggplant", "cat": "Vegetables", "ox": "Low/Mod", "grams": 436.68, "calTot": 109.17, "fat": 0.87, "nc": 12.66, "prot": 4.37, "sf": 3.49, "isf": 9.61, "k100": 229.0, "calTot100": 25.0, "fat100": 0.2, "carbs100": 5.9, "nc100": 2.9, "prot100": 1.0, "tf100": 3.0, "sf100": 0.8, "isf100": 2.2, "src": "USDA SR/FDC" }, { "food": "Figs (raw)", "short": "Figs", "cat": "Fruits", "ox": "Low/Mod", "grams": 431.03, "calTot": 318.97, "fat": 1.29, "nc": 70.26, "prot": 3.45, "sf": 4.31, "isf": 8.19, "k100": 232.0, "calTot100": 74.0, "fat100": 0.3, "carbs100": 19.2, "nc100": 16.3, "prot100": 0.8, "tf100": 2.9, "sf100": 1.0, "isf100": 1.9, "src": "USDA SR/FDC (Harvard 2024: 9.3 mg/fresh fig)" }, { "food": "Strawberries (raw)", "short": "Strawberries", "cat": "Fruits", "ox": "Low/Mod", "grams": 653.59, "calTot": 209.15, "fat": 1.96, "nc": 37.25, "prot": 4.58, "sf": 5.23, "isf": 7.84, "k100": 153.0, "calTot100": 32.0, "fat100": 0.3, "carbs100": 7.7, "nc100": 5.7, "prot100": 0.7, "tf100": 2.0, "sf100": 0.8, "isf100": 1.2, "src": "USDA Foundation/SR" }, { "food": "Lima Beans (cooked)", "short": "Lima Beans", "cat": "Legumes", "ox": "Low/Mod", "grams": 196.85, "calTot": 226.38, "fat": 0.79, "nc": 27.36, "prot": 15.35, "sf": 3.54, "isf": 10.24, "k100": 508.0, "calTot100": 115.0, "fat100": 0.4, "carbs100": 20.9, "nc100": 13.9, "prot100": 7.8, "tf100": 7.0, "sf100": 1.8, "isf100": 5.2, "src": "USDA FDC (cooked unsalted)" }, { "food": "Green Cabbage (raw)", "short": "Green Cabbage", "cat": "Vegetables", "ox": "Low/Mod", "grams": 588.24, "calTot": 147.06, "fat": 0.59, "nc": 19.41, "prot": 7.65, "sf": 5.88, "isf": 8.82, "k100": 170.0, "calTot100": 25.0, "fat100": 0.1, "carbs100": 5.8, "nc100": 3.3, "prot100": 1.3, "tf100": 2.5, "sf100": 1.0, "isf100": 1.5, "src": "USDA SR/FDC" }, { "food": "Avocado (raw)", "short": "Avocado", "cat": "Fruits", "ox": "Low/Mod", "grams": 206.19, "calTot": 329.9, "fat": 30.31, "nc": 3.71, "prot": 4.12, "sf": 4.12, "isf": 9.69, "k100": 485.0, "calTot100": 160.0, "fat100": 14.7, "carbs100": 8.5, "nc100": 1.8, "prot100": 2.0, "tf100": 6.7, "sf100": 2.0, "isf100": 4.7, "src": "USDA Foundation/SR" }, { "food": "Artichoke (raw)", "short": "Artichoke", "cat": "Vegetables", "ox": "Low/Mod", "grams": 270.27, "calTot": 127.03, "fat": 0.54, "nc": 13.78, "prot": 8.92, "sf": 3.78, "isf": 10.81, "k100": 370.0, "calTot100": 47.0, "fat100": 0.2, "carbs100": 10.5, "nc100": 5.1, "prot100": 3.3, "tf100": 5.4, "sf100": 1.4, "isf100": 4.0, "src": "USDA SR/FDC (Harvard: 5 mg/bud)" }, { "food": "Red Kidney Beans (cooked)", "short": "Red Kidney Beans", "cat": "Legumes", "ox": "Low/Mod", "grams": 246.91, "calTot": 313.58, "fat": 1.23, "nc": 40.49, "prot": 21.48, "sf": 5.19, "isf": 10.62, "k100": 405.0, "calTot100": 127.0, "fat100": 0.5, "carbs100": 22.8, "nc100": 16.4, "prot100": 8.7, "tf100": 6.4, "sf100": 2.1, "isf100": 4.3, "src": "USDA FDC (cooked unsalted; Harvard: ~10-15mg/0.5 cup)" }, { "food": "Pomegranate (raw)", "short": "Pomegranate", "cat": "Fruits", "ox": "Low/Mod", "grams": 423.73, "calTot": 351.69, "fat": 5.08, "nc": 62.29, "prot": 7.2, "sf": 2.54, "isf": 14.41, "k100": 236.0, "calTot100": 83.0, "fat100": 1.2, "carbs100": 18.7, "nc100": 14.7, "prot100": 1.7, "tf100": 4.0, "sf100": 0.6, "isf100": 3.4, "src": "USDA SR/FDC" }, { "food": "Green Peas (cooked)", "short": "Green Peas", "cat": "Legumes", "ox": "Low/Mod", "grams": 369.0, "calTot": 309.96, "fat": 0.74, "nc": 37.27, "prot": 19.93, "sf": 5.9, "isf": 14.39, "k100": 271.0, "calTot100": 84.0, "fat100": 0.2, "carbs100": 15.6, "nc100": 10.1, "prot100": 5.4, "tf100": 5.5, "sf100": 1.6, "isf100": 3.9, "src": "USDA FDC (boiled drained; Harvard: low ~5-10mg/0.5 cup)" }, { "food": "Pinto Beans (cooked)", "short": "Pinto Beans", "cat": "Legumes", "ox": "Low/Mod", "grams": 229.36, "calTot": 327.98, "fat": 1.61, "nc": 39.45, "prot": 20.64, "sf": 4.82, "isf": 15.83, "k100": 436.0, "calTot100": 143.0, "fat100": 0.7, "carbs100": 26.2, "nc100": 17.2, "prot100": 9.0, "tf100": 9.0, "sf100": 2.1, "isf100": 6.9, "src": "USDA FDC (cooked unsalted; Harvard: ~15mg/0.5 cup)" }, { "food": "Split Peas (cooked)", "short": "Split Peas", "cat": "Legumes", "ox": "Low/Mod", "grams": 276.24, "calTot": 325.97, "fat": 1.1, "nc": 35.36, "prot": 22.93, "sf": 7.18, "isf": 15.75, "k100": 362.0, "calTot100": 118.0, "fat100": 0.4, "carbs100": 21.1, "nc100": 12.8, "prot100": 8.3, "tf100": 8.3, "sf100": 2.6, "isf100": 5.7, "src": "USDA FDC (cooked unsalted; Harvard: ~10mg/0.5 cup)" }, { "food": "Black Beans (cooked)", "short": "Black Beans", "cat": "Legumes", "ox": "Low/Mod", "grams": 281.69, "calTot": 371.83, "fat": 1.41, "nc": 42.25, "prot": 25.07, "sf": 9.58, "isf": 14.93, "k100": 355.0, "calTot100": 132.0, "fat100": 0.5, "carbs100": 23.7, "nc100": 15.0, "prot100": 8.9, "tf100": 8.7, "sf100": 3.4, "isf100": 5.3, "src": "USDA FDC (cooked unsalted; Harvard: moderate-high ~15-40mg/0.5 cup)" }, { "food": "Lentils (cooked)", "short": "Lentils", "cat": "Legumes", "ox": "Low/Mod", "grams": 271.0, "calTot": 314.36, "fat": 1.08, "nc": 33.06, "prot": 24.39, "sf": 2.44, "isf": 18.97, "k100": 369.0, "calTot100": 116.0, "fat100": 0.4, "carbs100": 20.1, "nc100": 12.2, "prot100": 9.0, "tf100": 7.9, "sf100": 0.9, "isf100": 7.0, "src": "USDA FDC (cooked unsalted; Harvard: low-mod ~2-10mg/0.5 cup)" }, { "food": "Apple (raw, skin on)", "short": "Apple", "cat": "Fruits", "ox": "Low/Mod", "grams": 934.58, "calTot": 485.98, "fat": 1.87, "nc": 106.54, "prot": 2.8, "sf": 8.41, "isf": 14.02, "k100": 107.0, "calTot100": 52.0, "fat100": 0.2, "carbs100": 13.8, "nc100": 11.4, "prot100": 0.3, "tf100": 2.4, "sf100": 0.9, "isf100": 1.5, "src": "USDA SR/FDC" }, { "food": "Chickpeas (cooked)", "short": "Chickpeas", "cat": "Legumes", "ox": "Low/Mod", "grams": 343.64, "calTot": 563.57, "fat": 8.93, "nc": 68.04, "prot": 30.58, "sf": 7.9, "isf": 18.21, "k100": 291.0, "calTot100": 164.0, "fat100": 2.6, "carbs100": 27.4, "nc100": 19.8, "prot100": 8.9, "tf100": 7.6, "sf100": 2.3, "isf100": 5.3, "src": "USDA FDC (cooked unsalted)" }, { "food": "Pear (raw)", "short": "Pear", "cat": "Fruits", "ox": "Low/Mod", "grams": 862.07, "calTot": 491.38, "fat": 0.86, "nc": 104.31, "prot": 3.45, "sf": 6.9, "isf": 19.83, "k100": 116.0, "calTot100": 57.0, "fat100": 0.1, "carbs100": 15.2, "nc100": 12.1, "prot100": 0.4, "tf100": 3.1, "sf100": 0.8, "isf100": 2.3, "src": "USDA SR/FDC" }, { "food": "Blackberries (raw)", "short": "Blackberries", "cat": "Fruits", "ox": "Low/Mod", "grams": 617.28, "calTot": 265.43, "fat": 3.09, "nc": 26.54, "prot": 8.64, "sf": 8.02, "isf": 24.69, "k100": 162.0, "calTot100": 43.0, "fat100": 0.5, "carbs100": 9.6, "nc100": 4.3, "prot100": 1.4, "tf100": 5.3, "sf100": 1.3, "isf100": 4.0, "src": "USDA SR/FDC; High oxalate (~30-50 mg/100g)" }, { "food": "Blueberries (raw)", "short": "Blueberries", "cat": "Fruits", "ox": "Low/Mod", "grams": 1298.7, "calTot": 740.26, "fat": 3.9, "nc": 157.14, "prot": 9.09, "sf": 9.09, "isf": 22.08, "k100": 77.0, "calTot100": 57.0, "fat100": 0.3, "carbs100": 14.5, "nc100": 12.1, "prot100": 0.7, "tf100": 2.4, "sf100": 0.7, "isf100": 1.7, "src": "USDA Foundation/SR" }];
+    const COLORS = { "Greens": "#84CC16", "Vegetables": "#14B8A6", "Mushrooms": "#A1887F", "Roots & Tubers": "#F59E0B", "Legumes": "#EC4899", "Fruits": "#F97316", "Beverages": "#06B6D4", "Dairy": "#60A5FA", "Fish & Seafood": "#1D4ED8", "Concentrated": "#BE123C", "Dried Fruits": "#8B5CF6" };
+    const OX_COLOR = "#14532D";
+    const MED = { "grams": 320.51282051282055, "cal_total": 185.32818532818533, "calories": 185.32818532818533, "soluble_fiber": 3.292181069958848, "insoluble_fiber": 5.275229357798165, "weighted_fiber": 5.907692307692308 };
+
+    const ZOOM_LEVELS = [
+      { xMax: 600, yMax: 30, xStep: 100, yStep: 5, rScale: 0.54 },
+      { xMax: 400, yMax: 30, xStep: 50, yStep: 5, rScale: 0.62 },
+      { xMax: 265, yMax: 25, xStep: 50, yStep: 5, rScale: 0.72 },
+      { xMax: 165, yMax: 15, xStep: 25, yStep: 3, rScale: 0.84 },
+      { xMax: 110, yMax: 8, xStep: 20, yStep: 2, rScale: 0.98 },
+    ];
+
+    let activeCats = new Set(Object.keys(COLORS));
+    let showHighOx = true;
+    let colorByRank = false;
+    let zoomIdx = 2; // Start at 3/5 (265 kcal x 25g)
+    let hoveredFood = null;
+    let computed = [];
+    let renderedPts = [];
+
+    const catsDiv = document.getElementById("cats");
+
+    const oxBtn = document.createElement("button");
+    oxBtn.className = "cat-btn ox-btn";
+    oxBtn.innerHTML = `<span class="dot" style="background:${OX_COLOR}"></span>High Oxalate (click to hide)`;
+    oxBtn.onclick = () => {
+      showHighOx = !showHighOx;
+      oxBtn.classList.toggle("off", !showHighOx);
+      oxBtn.innerHTML = `<span class="dot" style="background:${OX_COLOR}"></span>` + (showHighOx ? "High Oxalate (click to hide)" : "High Oxalate (hidden)");
+      update();
+    };
+    catsDiv.appendChild(oxBtn);
+
+    for (const [cat, col] of Object.entries(COLORS)) {
+      const btn = document.createElement("button");
+      btn.className = "cat-btn";
+      btn.dataset.cat = cat;
+      btn.innerHTML = `<span class="dot" style="background:${col}"></span>${cat}`;
+      btn.onclick = () => {
+        if (activeCats.has(cat)) { activeCats.delete(cat); btn.classList.add("off"); }
+        else { activeCats.add(cat); btn.classList.remove("off"); }
+        update();
+      };
+      catsDiv.appendChild(btn);
+    }
+
+    // Popups: Categories & Rank Set
+    const catPop = document.getElementById("catPop");
+    const catPopBtn = document.getElementById("catPopBtn");
+    const rankPop = document.getElementById("rankPop");
+    const rankPopBtn = document.getElementById("rankPopBtn");
+
+    catPopBtn.onclick = (e) => {
+      e.stopPropagation();
+      const open = !catPop.classList.contains("open");
+      rankPop.classList.remove("open"); rankPopBtn.classList.remove("open");
+      catPop.classList.toggle("open", open); catPopBtn.classList.toggle("open", open);
+    };
+    rankPopBtn.onclick = (e) => {
+      e.stopPropagation();
+      const open = !rankPop.classList.contains("open");
+      catPop.classList.remove("open"); catPopBtn.classList.remove("open");
+      rankPop.classList.toggle("open", open); rankPopBtn.classList.toggle("open", open);
+    };
+    catPop.onclick = (e) => e.stopPropagation();
+    rankPop.onclick = (e) => e.stopPropagation();
+    document.addEventListener("click", () => {
+      catPop.classList.remove("open"); catPopBtn.classList.remove("open");
+      rankPop.classList.remove("open"); rankPopBtn.classList.remove("open");
+    });
+
+    document.getElementById("catAll").onclick = () => {
+      activeCats = new Set(Object.keys(COLORS));
+      showHighOx = true;
+      oxBtn.classList.remove("off");
+      oxBtn.innerHTML = `<span class="dot" style="background:${OX_COLOR}"></span>High Oxalate`;
+      catsDiv.querySelectorAll("[data-cat]").forEach(b => b.classList.remove("off"));
+      update();
+    };
+    document.getElementById("catNone").onclick = () => {
+      activeCats.clear();
+      catsDiv.querySelectorAll("[data-cat]").forEach(b => b.classList.add("off"));
+      update();
+    };
+    document.getElementById("rankReset").onclick = () => {
+      document.getElementById("w-fib").value = 5;
+      document.getElementById("w-grams").value = 2;
+      document.getElementById("w-cal").value = 9;
+      update();
+    };
+
+    const colorRankBtn = document.getElementById("colorRankBtn");
+    colorRankBtn.onclick = () => {
+      colorByRank = !colorByRank;
+      colorRankBtn.classList.toggle("active", colorByRank);
+      update();
+    };
+
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      themeBtn.classList.toggle("active", dark);
+      themeBtn.textContent = dark ? "☀️ Light" : "🌙 Dark";
+      try { localStorage.setItem("potassium_dark_theme", dark ? "1" : "0"); } catch (_) { }
+    }
+    themeBtn.onclick = () => {
+      applyTheme(!document.documentElement.classList.contains("dark"));
+      draw();
+    };
+    try { applyTheme(localStorage.getItem("potassium_dark_theme") === "1"); } catch (_) { }
+
+    function rankColor(rank, total) {
+      const t = total > 1 ? (rank - 1) / (total - 1) : 0;
+      // Smooth 3-stop gradient: Green (#16A34A) -> Yellow (#EAB308) -> Red (#DC2626)
+      const c0 = t < 0.5 ? [22, 163, 74] : [234, 179, 8];
+      const c1 = t < 0.5 ? [234, 179, 8] : [220, 38, 38];
+      const u = t < 0.5 ? t * 2 : (t - 0.5) * 2;
+      const hex = [0, 1, 2].map(i => Math.round(c0[i] + (c1[i] - c0[i]) * u).toString(16).padStart(2, "0")).join("");
+      return "#" + hex;
+    }
+
+    function syncZoomUI() {
+      document.getElementById("zoomOut").disabled = zoomIdx === 0;
+      document.getElementById("zoomIn").disabled = zoomIdx === ZOOM_LEVELS.length - 1;
+    }
+
+    document.getElementById("zoomOut").onclick = () => {
+      if (zoomIdx > 0) { zoomIdx--; syncZoomUI(); draw(); }
+    };
+    document.getElementById("zoomIn").onclick = () => {
+      if (zoomIdx < ZOOM_LEVELS.length - 1) { zoomIdx++; syncZoomUI(); draw(); }
+    };
+
+    ["w-fib", "w-grams", "w-cal"].forEach(id => document.getElementById(id).addEventListener("input", update));
+
+    function update() {
+      const wFib = parseFloat(document.getElementById("w-fib").value);
+      const wGrams = parseFloat(document.getElementById("w-grams").value);
+      const wCal = parseFloat(document.getElementById("w-cal").value);
+      const wSum = (wFib + wGrams + wCal) || 1;
+      const medCal = MED.cal_total;
+
+      document.getElementById("v-fib").textContent = wFib.toFixed(1) + "x";
+      document.getElementById("v-grams").textContent = wGrams.toFixed(1) + "x";
+      document.getElementById("v-cal").textContent = wCal.toFixed(1) + "x";
+
+      computed = RAW.filter(d => activeCats.has(d.cat) && (showHighOx || d.ox !== "High")).map(d => {
+        const cal = d.calTot;
+        const wf = (d.sf / 5.0) + d.isf;
+        const cFib = (wFib / wSum) * (wf / MED.weighted_fiber);
+        const cGrams = (wGrams / wSum) * (d.grams / MED.grams);
+        const cCal = (wCal / wSum) * (cal / medCal);
+        const score = cFib + cGrams + cCal;
+        return { ...d, cal, wf, score, fill: d.ox === "High" ? OX_COLOR : COLORS[d.cat] };
+      }).sort((a, b) => a.score - b.score);
+
+      computed.forEach((d, i) => {
+        d.rank = i + 1;
+        if (colorByRank) d.fill = rankColor(d.rank, computed.length);
+      });
+      document.getElementById("countLbl").textContent = `${computed.length} foods shown`;
+      syncZoomUI();
+      renderTable();
+      draw();
+    }
+
+    function renderTable() {
+      const tb = document.getElementById("tbody");
+      tb.innerHTML = computed.map(d => `
+    <tr data-food="${d.food.replace(/"/g, '&quot;')}" class="${d.food === hoveredFood ? 'hl' : ''}">
+      <td><b>${d.rank}</b></td>
+      <td><span class="dot" style="background:${d.fill};margin-right:5px"></span>${d.short}${d.ox === "High" ? '<span class="ox-tag">High Ox</span>' : ''}</td>
+      <td>${d.grams.toFixed(0)}</td>
+      <td>${d.cal.toFixed(0)}</td>
+      <td>${d.wf.toFixed(1)}</td>
+      <td><b>${d.score.toFixed(2)}</b></td>
+    </tr>
+  `).join("");
+    }
+
+    function setHover(food, fromTable) {
+      if (hoveredFood === food) return;
+      hoveredFood = food;
+      const rows = document.querySelectorAll("#tbody tr");
+      for (const tr of rows) {
+        const match = food && tr.dataset.food === food;
+        tr.classList.toggle("hl", !!match);
+        if (match && !fromTable) {
+          tr.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      }
+      draw();
+    }
+
+    document.getElementById("tbody").addEventListener("mouseover", (e) => {
+      const tr = e.target.closest("tr");
+      if (tr) setHover(tr.dataset.food, true);
+    });
+    document.getElementById("tbody").addEventListener("mouseleave", () => setHover(null, true));
+
+    const canvas = document.getElementById("chart");
+    const ctx = canvas.getContext("2d");
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const W = rect.width, H = rect.height;
+      const pad = { l: 58, r: 24, t: 22, b: 48 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      const z = ZOOM_LEVELS[zoomIdx];
+      const xMax = z.xMax;
+      const yMax = z.yMax;
+      const yMin = -yMax * 0.06;
+      const xMap = x => pad.l + (x / xMax) * pw;
+      const yMap = y => pad.t + ph - ((y - yMin) / (yMax - yMin)) * ph;
+
+      const dark = document.documentElement.classList.contains("dark");
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = dark ? "#0F172A" : "#FAFBFD";
+      ctx.fillRect(pad.l, pad.t, pw, ph);
+
+      ctx.strokeStyle = dark ? "#273549" : "#E2E8F0"; ctx.lineWidth = 1;
+      ctx.fillStyle = dark ? "#94A3B8" : "#64748B"; ctx.font = "11px sans-serif";
+      for (let x = 0; x <= xMax; x += z.xStep) {
+        const px = xMap(x);
+        ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+        ctx.textAlign = "center"; ctx.fillText(x, px, pad.t + ph + 16);
+      }
+      for (let y = 0; y <= yMax; y += z.yStep) {
+        const py = yMap(y);
+        ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+        ctx.textAlign = "right"; ctx.fillText(y.toFixed(0) + "g", pad.l - 8, py + 4);
+      }
+
+      ctx.fillStyle = dark ? "#E2E8F0" : "#1E293B"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Total Calories per 1,000 mg K (kcal)", pad.l + pw / 2, H - 10);
+      ctx.save(); ctx.translate(16, pad.t + ph / 2); ctx.rotate(-Math.PI / 2);
+      ctx.fillText("Soluble / 5 + Insoluble Fiber (g)", 0, 0); ctx.restore();
+
+      renderedPts = [];
+      const visible = computed.filter(d => d.cal <= xMax && d.wf <= yMax);
+      // Draw largest (more transparent) circles first so smaller (more opaque) circles sit cleanly on top
+      const drawOrder = [...visible].sort((a, b) => b.grams - a.grams);
+
+      for (const d of drawOrder) {
+        const cx = xMap(d.cal), cy = yMap(d.wf);
+        const r = Math.sqrt(d.grams) * z.rScale;
+        const t = Math.min(1, Math.max(0, (d.grams - 68) / (750 - 68)));
+        const alpha = Math.round((0.95 - t * 0.67) * 255).toString(16).padStart(2, "0");
+
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = d.fill + alpha;
+        ctx.fill();
+        renderedPts.push({ ...d, cx, cy, r });
+      }
+
+      // Draw top 12 labels on top of all circles
+      let hlPt = null;
+      ctx.save();
+      ctx.font = "bold 8.5px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = dark ? "#0F172A" : "#FFFFFF";
+      ctx.fillStyle = dark ? "#F8FAFC" : "#000000";
+      for (const p of renderedPts) {
+        if (p.food === hoveredFood) hlPt = p;
+        if (p.rank <= 12 && p.food !== hoveredFood) {
+          const lbl = `${p.rank}.${p.short}`;
+          ctx.strokeText(lbl, p.cx, p.cy);
+          ctx.fillText(lbl, p.cx, p.cy);
+        }
+      }
+      ctx.restore();
+
+      // Highlighted circle & label on top of everything
+      if (hlPt) {
+        ctx.beginPath(); ctx.arc(hlPt.cx, hlPt.cy, hlPt.r + 3.5, 0, Math.PI * 2);
+        ctx.strokeStyle = dark ? "#2DD4BF" : "#0F766E"; ctx.lineWidth = 3; ctx.stroke();
+        ctx.beginPath(); ctx.arc(hlPt.cx, hlPt.cy, hlPt.r, 0, Math.PI * 2);
+        ctx.fillStyle = hlPt.fill; ctx.fill();
+        ctx.strokeStyle = dark ? "#0F172A" : "#FFFFFF"; ctx.lineWidth = 1.8; ctx.stroke();
+
+        const lbl = `#${hlPt.rank} ${hlPt.short}`;
+        ctx.font = "bold 11px sans-serif";
+        const tw = ctx.measureText(lbl).width + 10;
+        const lx = Math.max(pad.l + tw / 2, Math.min(hlPt.cx, pad.l + pw - tw / 2));
+        const ly = Math.max(pad.t + 14, hlPt.cy - hlPt.r - 12);
+        ctx.fillStyle = dark ? "#F8FAFC" : "#0F172A";
+        ctx.beginPath(); ctx.roundRect(lx - tw / 2, ly - 10, tw, 18, 5); ctx.fill();
+        ctx.fillStyle = dark ? "#0F172A" : "#FFFFFF"; ctx.textAlign = "center";
+        ctx.fillText(lbl, lx, ly + 3);
+      } else if (hoveredFood) {
+        const off = computed.find(d => d.food === hoveredFood);
+        if (off) {
+          const msg = `#${off.rank} ${off.short} (${off.cal.toFixed(0)} kcal, ${off.wf.toFixed(1)}g) is outside current zoom — click − to zoom out`;
+          ctx.font = "600 11px sans-serif";
+          const mw = ctx.measureText(msg).width + 14;
+          ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+          ctx.beginPath(); ctx.roundRect(pad.l + pw - mw - 8, pad.t + 8, mw, 22, 6); ctx.fill();
+          ctx.fillStyle = "#F8FAFC"; ctx.textAlign = "right";
+          ctx.fillText(msg, pad.l + pw - 15, pad.t + 23);
+        }
+      }
+
+      // Reverse renderedPts so hover hit-testing prioritizes smaller top-layer circles
+      renderedPts.reverse();
+    }
+
+    const tip = document.getElementById("tooltip");
+    canvas.addEventListener("mousemove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      let hit = null, bestD = Infinity;
+      for (const p of renderedPts) {
+        const dist = Math.hypot(mx - p.cx, my - p.cy);
+        if (dist <= Math.max(p.r, 10) && dist < bestD) { bestD = dist; hit = p; }
+      }
+      setHover(hit ? hit.food : null, false);
+      if (hit) {
+        const oxBadge = hit.ox === "High"
+          ? `<span style="background:${OX_COLOR};padding:1px 6px;border-radius:4px;font-weight:700">HIGH OXALATE</span>`
+          : `<span style="color:#94A3B8">Low/Mod Oxalate</span>`;
+        tip.innerHTML = `
+      <b>#${hit.rank} ${hit.food}</b><br/>
+      <span style="color:#94A3B8">${hit.cat}</span> &nbsp; ${oxBadge}<br/>
+      <b>Per 100g:</b><br/>
+      • Potassium: <b>${hit.k100.toFixed(0)} mg</b><br/>
+      • Calories: <b>${hit.calTot100.toFixed(0)} kcal</b><br/>
+      • Fat / Carbs / Protein: <b>${hit.fat100.toFixed(1)}g / ${hit.carbs100.toFixed(1)}g / ${hit.prot100.toFixed(1)}g</b> <span style="color:#94A3B8">(NetC: ${hit.nc100.toFixed(1)}g)</span><br/>
+      • Fiber: <b>${hit.tf100.toFixed(1)} g</b> <span style="color:#94A3B8">(Sol: ${hit.sf100.toFixed(1)}g / Insol: ${hit.isf100.toFixed(1)}g)</span><br/>
+      <span style="color:#94A3B8;font-size:11px">${hit.src}</span>
+    `;
+        tip.style.display = "block";
+        const tw = tip.offsetWidth || 300;
+        const th = tip.offsetHeight || 160;
+        let left = e.clientX + 14;
+        if (left + tw > window.innerWidth - 10) left = e.clientX - tw - 14;
+        left = Math.max(8, Math.min(left, window.innerWidth - tw - 8));
+        let top = e.clientY + 14;
+        if (top + th > window.innerHeight - 10) top = e.clientY - th - 33;
+        top = Math.max(8, Math.min(top, window.innerHeight - th - 8));
+        tip.style.left = left + "px";
+        tip.style.top = top + "px";
+      } else {
+        tip.style.display = "none";
+      }
+    });
+    canvas.addEventListener("mouseleave", () => { tip.style.display = "none"; setHover(null, false); });
+    window.addEventListener("resize", draw);
+
+    update();
+  </script>
+</body>
+
+</html>
